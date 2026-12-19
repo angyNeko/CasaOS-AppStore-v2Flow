@@ -1,0 +1,37 @@
+name: calibre
+services:
+  calibre:
+    container_name: calibre
+    environment:
+      - PUID=999
+      - PGID=1000
+      - TZ=Asia/Taipei
+      - PASSWORD=
+      - CLI_ARGS=
+    image: lscr.io/linuxserver/calibre:latest
+    network_mode: bridge
+    ports:
+      - 8080:8080
+      - 8181:8181
+      - 8081:8081
+    restart: unless-stopped
+    security_opt:
+      - seccomp:unconfined
+    volumes:
+      - source: /DATA/AppData/calibre/config
+        target: /config
+        type: bind
+      - source: /DATA/Media/Books
+        target: /books
+        type: bind
+x-casaos:
+  icon: https://angyneko.github.io/CasaOS-AppStore-v2Flow/apps/org.linuxserver.calibre/assets/icon.svg
+  id: org.linuxserver.calibre
+  index: /
+  main: calibre
+  port_map: "8181"
+  scheme: https
+  title:
+    custom: Calibre
+    en_US: Calibre
+  version: "1.0.0"

@@ -1,7 +1,7 @@
 {
   "version": 2,
-  "updated_at": "2026-11-25T14:50:32Z",
-  "app_count": 3,
+  "updated_at": "2026-12-19T18:27:22Z",
+  "app_count": 4,
   "base_url": "https://angyneko.github.io/CasaOS-AppStore-v2Flow",
   "apps": [
     {
@@ -22,7 +22,7 @@
       "thumbnail": "",
       "compose_url": "/apps/com.bigbeartechworld.immich/docker-compose.yml",
       "meta_url": "/apps/com.bigbeartechworld.immich/meta.json",
-      "content_hash": "e28ce904",
+      "content_hash": "58c5c6c5",
       "version": "1.0.0"
     },
     {
@@ -68,6 +68,27 @@
       "meta_url": "/apps/org.icewhale.pihole/meta.json",
       "content_hash": "94897166",
       "version": "2026.5.0"
+    },
+    {
+      "id": "org.linuxserver.calibre",
+      "title": "Calibre",
+      "tagline": "Powerful e-book manager and content server",
+      "category": "Media",
+      "categories": [
+        "media"
+      ],
+      "author": "angyNeko",
+      "developer": "linuxserver",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/org.linuxserver.calibre/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/org.linuxserver.calibre/docker-compose.yml",
+      "meta_url": "/apps/org.linuxserver.calibre/meta.json",
+      "content_hash": "0180a702",
+      "version": "1.0.0"
     }
   ]
 }

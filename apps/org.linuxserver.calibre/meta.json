@@ -1,0 +1,30 @@
+{
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "author": "angyNeko",
+  "category": "Media",
+  "description": "Calibre is a powerful, open-source e-book library management application with a built-in content server. It lets you organize, convert, edit, sync, and read e-books across devices from a browser-accessible desktop GUI and optional OPDS/web content server.",
+  "developer": "linuxserver",
+  "docs": "https://docs.linuxserver.io/images/docker-calibre/",
+  "hostname": "",
+  "repo": "https://github.com/linuxserver/docker-calibre",
+  "tagline": "Powerful e-book manager and content server",
+  "tips": {
+    "before_install": "- The desktop GUI is served over HTTPS on port `8181` (accept the self-signed certificate prompt in your browser).\n- Your books folder is mounted at `/books` inside the container.\n- To enable the Content Server on port `8081`, open Preferences -> Sharing over the net inside Calibre.\n"
+  },
+  "website": "https://calibre-ebook.com/",
+  "title": "Calibre",
+  "base_url": "https://angyneko.github.io/CasaOS-AppStore-v2Flow",
+  "id": "org.linuxserver.calibre",
+  "version": "1.0.0",
+  "categories": [
+    "media"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 976694491,
+    "arm64": 948522189
+  }
+}

@@ -25,7 +25,7 @@ services:
       DB_PORT: 5432
       DB_USERNAME: casaos
       REDIS_HOSTNAME: immich-redis
-    image: ghcr.io/immich-app/immich-machine-learning:v3@sha256:0cd97dedf573d2fd4a94fb0ff35b3c42edd04b32da3532e0fa3033e176e3bc55
+    image: ghcr.io/immich-app/immich-machine-learning:v3@sha256:4af677e3cfc2bf509ab1808887b48ef0d8823194ff8ad60d0d60e560c425c679
     networks:
       - big_bear_immich_network
     restart: unless-stopped
@@ -45,7 +45,7 @@ services:
       DB_USERNAME: casaos
       IMMICH_MACHINE_LEARNING_URL: http://immich-machine-learning:3003
       REDIS_HOSTNAME: immich-redis
-    image: ghcr.io/immich-app/immich-server:v3@sha256:4405e8796d290edbd5317692ae630f12ca2e0c090d19ce7819f43e9d0665b9a8
+    image: ghcr.io/immich-app/immich-server:v3@sha256:a1801af4b4661645664662449df67c2d83e233a61030a0d11a732d77a4116873
     networks:
       - big_bear_immich_network
     ports:
