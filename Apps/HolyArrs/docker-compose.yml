@@ -1,0 +1,102 @@
+name: holyarrs
+services:
+  holyarrs:
+    container_name: holyarrs
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=Asia/Taipei
+    image: holyarrs/holyarrs:latest
+    network_mode: bridge
+    ports:
+      - 6262:6262
+    restart: unless-stopped
+    volumes:
+      - source: /DATA/AppData/holyarrs/config
+        target: /config
+        type: bind
+      - source: /DATA/Downloads
+        target: /downloads
+        type: bind
+      - source: /DATA/Media
+        target: /media
+        type: bind
+      - source: /DATA/Media/Movies
+        target: /movies
+        type: bind
+      - source: /DATA/Media/TV Shows
+        target: /tv
+        type: bind
+      - source: /DATA/Media/Anime Movies
+        target: /anime-movies
+        type: bind
+      - source: /DATA/Media/18 Movies
+        target: /18movies
+        type: bind
+    x-casaos:
+      envs:
+        - container: PUID
+          description:
+            en_US: User ID for file permissions
+        - container: PGID
+          description:
+            en_US: Group ID for file permissions
+        - container: TZ
+          description:
+            en_US: Timezone (e.g. Asia/Taipei)
+      ports:
+        - container: "6262"
+          description:
+            en_US: HolyArrs Web Interface Port
+      volumes:
+        - container: /config
+          description:
+            en_US: HolyArrs configuration, database, and backups
+        - container: /downloads
+          description:
+            en_US: Downloads directory
+        - container: /media
+          description:
+            en_US: Root media directory
+        - container: /movies
+          description:
+            en_US: Movies library directory
+        - container: /tv
+          description:
+            en_US: TV Shows library directory
+        - container: /anime-movies
+          description:
+            en_US: Anime Movies library directory
+        - container: /18movies
+          description:
+            en_US: 18 Movies library directory
+x-casaos:
+  architectures:
+    - amd64
+    - arm64
+    - arm
+  author: angyNeko
+  category: Media
+  description:
+    en_US: >-
+      HolyArrs is an all-in-one, self-hosted media management application
+      designed to replace the traditional Arr stack (Sonarr, Radarr, Lidarr,
+      Prowlarr, Bazarr, and Overseerr/Seerr) in a single container. It combines
+      browsing, requesting, downloading, subtitle management, and library
+      tracking in one unified interface.
+  developer: HolyArrs
+  hostname: ""
+  icon: /Apps/HolyArrs/icon.svg
+  id: com.holyarrs.holyarrs
+  index: /
+  main: holyarrs
+  port_map: "6262"
+  repo: https://github.com/HolyArrs/HolyArrs
+  scheme: http
+  tagline:
+    en_US: All-in-one self-hosted media manager replacing the Arr stack
+  title:
+    custom: HolyArrs
+    en_US: HolyArrs
+  version: "1.0.0"
+  website: https://holyarrs.com/
