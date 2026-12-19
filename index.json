@@ -1,7 +1,7 @@
 {
   "version": 2,
-  "updated_at": "2026-12-19T18:27:22Z",
-  "app_count": 4,
+  "updated_at": "2026-12-19T19:36:39Z",
+  "app_count": 5,
   "base_url": "https://angyneko.github.io/CasaOS-AppStore-v2Flow",
   "apps": [
     {
@@ -23,6 +23,28 @@
       "compose_url": "/apps/com.bigbeartechworld.immich/docker-compose.yml",
       "meta_url": "/apps/com.bigbeartechworld.immich/meta.json",
       "content_hash": "58c5c6c5",
+      "version": "1.0.0"
+    },
+    {
+      "id": "com.holyarrs.holyarrs",
+      "title": "HolyArrs",
+      "tagline": "All-in-one self-hosted media manager replacing the Arr stack",
+      "category": "Media",
+      "categories": [
+        "media"
+      ],
+      "author": "angyNeko",
+      "developer": "HolyArrs",
+      "architectures": [
+        "amd64",
+        "arm64",
+        "arm"
+      ],
+      "icon": "/apps/com.holyarrs.holyarrs/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/com.holyarrs.holyarrs/docker-compose.yml",
+      "meta_url": "/apps/com.holyarrs.holyarrs/meta.json",
+      "content_hash": "a684d7f3",
       "version": "1.0.0"
     },
     {

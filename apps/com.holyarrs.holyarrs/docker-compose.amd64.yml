@@ -1,0 +1,46 @@
+name: holyarrs
+services:
+  holyarrs:
+    container_name: holyarrs
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=Asia/Taipei
+    image: holyarrs/holyarrs:latest@sha256:4c5b93476b599cf26db66d1e0652db052e98b8c52e7c87e62520a8723369536e
+    network_mode: bridge
+    ports:
+      - 6262:6262
+    restart: unless-stopped
+    volumes:
+      - source: /DATA/AppData/holyarrs/config
+        target: /config
+        type: bind
+      - source: /DATA/Downloads
+        target: /downloads
+        type: bind
+      - source: /DATA/Media
+        target: /media
+        type: bind
+      - source: /DATA/Media/Movies
+        target: /movies
+        type: bind
+      - source: /DATA/Media/TV Shows
+        target: /tv
+        type: bind
+      - source: /DATA/Media/Anime Movies
+        target: /anime-movies
+        type: bind
+      - source: /DATA/Media/18 Movies
+        target: /18movies
+        type: bind
+x-casaos:
+  icon: https://angyneko.github.io/CasaOS-AppStore-v2Flow/apps/com.holyarrs.holyarrs/assets/icon.svg
+  id: com.holyarrs.holyarrs
+  index: /
+  main: holyarrs
+  port_map: "6262"
+  scheme: http
+  title:
+    custom: HolyArrs
+    en_US: HolyArrs
+  version: "1.0.0"

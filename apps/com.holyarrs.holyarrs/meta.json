@@ -1,0 +1,28 @@
+{
+  "architectures": [
+    "amd64",
+    "arm64",
+    "arm"
+  ],
+  "author": "angyNeko",
+  "category": "Media",
+  "description": "HolyArrs is an all-in-one, self-hosted media management application designed to replace the traditional Arr stack (Sonarr, Radarr, Lidarr, Prowlarr, Bazarr, and Overseerr/Seerr) in a single container. It combines browsing, requesting, downloading, subtitle management, and library tracking in one unified interface.",
+  "developer": "HolyArrs",
+  "hostname": "",
+  "repo": "https://github.com/HolyArrs/HolyArrs",
+  "tagline": "All-in-one self-hosted media manager replacing the Arr stack",
+  "website": "https://holyarrs.com/",
+  "title": "HolyArrs",
+  "base_url": "https://angyneko.github.io/CasaOS-AppStore-v2Flow",
+  "id": "com.holyarrs.holyarrs",
+  "version": "1.0.0",
+  "categories": [
+    "media"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 19464648,
+    "arm": 18814629,
+    "arm64": 18232473
+  }
+}
