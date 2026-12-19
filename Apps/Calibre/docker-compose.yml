@@ -1,0 +1,95 @@
+name: calibre
+services:
+  calibre:
+    container_name: calibre
+    environment:
+      - PUID=999
+      - PGID=1000
+      - TZ=Asia/Taipei
+      - PASSWORD=
+      - CLI_ARGS=
+    image: lscr.io/linuxserver/calibre:latest
+    network_mode: bridge
+    ports:
+      - 8080:8080
+      - 8181:8181
+      - 8081:8081
+    restart: unless-stopped
+    security_opt:
+      - seccomp:unconfined
+    volumes:
+      - source: /DATA/AppData/calibre/config
+        target: /config
+        type: bind
+      - source: /DATA/Media/Books
+        target: /books
+        type: bind
+    x-casaos:
+      envs:
+        - container: PUID
+          description:
+            en_US: User ID for file permissions
+        - container: PGID
+          description:
+            en_US: Group ID for file permissions
+        - container: TZ
+          description:
+            en_US: Timezone (e.g. Asia/Taipei)
+        - container: PASSWORD
+          description:
+            en_US: Optional password for web GUI authentication (leave blank for none)
+        - container: CLI_ARGS
+          description:
+            en_US: Optional CLI arguments passed to Calibre on startup
+      ports:
+        - container: "8181"
+          description:
+            en_US: Calibre Desktop GUI (HTTPS - Primary)
+        - container: "8080"
+          description:
+            en_US: Calibre Desktop GUI (HTTP - Reverse Proxy)
+        - container: "8081"
+          description:
+            en_US: Calibre Content Server (Webserver)
+      volumes:
+        - container: /config
+          description:
+            en_US: Calibre configuration and internal state
+        - container: /books
+          description:
+            en_US: Calibre e-book library directory
+x-casaos:
+  architectures:
+    - amd64
+    - arm64
+  author: angyNeko
+  category: Media
+  description:
+    en_US: >-
+      Calibre is a powerful, open-source e-book library management application
+      with a built-in content server. It lets you organize, convert, edit,
+      sync, and read e-books across devices from a browser-accessible desktop
+      GUI and optional OPDS/web content server.
+  developer: linuxserver
+  docs: https://docs.linuxserver.io/images/docker-calibre/
+  hostname: ""
+  icon: /Apps/Calibre/icon.svg
+  id: org.linuxserver.calibre
+  index: /
+  main: calibre
+  port_map: "8181"
+  repo: https://github.com/linuxserver/docker-calibre
+  scheme: https
+  tagline:
+    en_US: Powerful e-book manager and content server
+  tips:
+    before_install:
+      en_US: |
+        - The desktop GUI is served over HTTPS on port `8181` (accept the self-signed certificate prompt in your browser).
+        - Your books folder is mounted at `/books` inside the container.
+        - To enable the Content Server on port `8081`, open Preferences -> Sharing over the net inside Calibre.
+  title:
+    custom: Calibre
+    en_US: Calibre
+  version: "1.0.0"
+  website: https://calibre-ebook.com/
