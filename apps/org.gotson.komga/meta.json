@@ -1,0 +1,24 @@
+{
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "author": "gotson",
+  "category": "Media",
+  "description": "A media server for your comics, mangas, BDs, magazines and eBooks. Organize your libraries, read in the browser, and sync with OPDS and Kobo/KOReader compatible readers.",
+  "developer": "gotson",
+  "hostname": "",
+  "tagline": "Media server for comics, mangas and eBooks",
+  "title": "Komga",
+  "base_url": "https://angyneko.github.io/CasaOS-AppStore-v2Flow",
+  "id": "org.gotson.komga",
+  "version": "1.24.4",
+  "categories": [
+    "media"
+  ],
+  "min_memory": 134217728,
+  "min_image_size": {
+    "amd64": 256307290,
+    "arm64": 252052640
+  }
+}

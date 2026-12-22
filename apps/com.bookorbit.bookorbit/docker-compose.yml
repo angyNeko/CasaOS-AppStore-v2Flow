@@ -1,0 +1,77 @@
+name: bookorbit
+services:
+  app:
+    container_name: bookorbit-app
+    image: ghcr.io/bookorbit/bookorbit:latest
+    restart: unless-stopped
+    init: true
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      - POSTGRES_HOST=postgres
+      - POSTGRES_PORT=5432
+      - POSTGRES_USER=bookorbit
+      - POSTGRES_PASSWORD=9461d085ae327cfb
+      - POSTGRES_DB=bookorbit
+      - JWT_SECRET=f212f00bba062cb6aaddaba3418499ef93f41d0666f24f04
+      - SETUP_BOOTSTRAP_TOKEN=6719655ecb1e1dd410d655afa1534686e44104c54532bfa1
+      - APP_URL=http://zimaos.local:3000
+      - TZ=$TZ
+      - PUID=1000
+      - PGID=1000
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - 3000:3000
+    volumes:
+      - source: /DATA/Media/Books
+        target: /books
+        type: bind
+      - source: /DATA/AppData/$AppID/app
+        target: /data
+        type: bind
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    cap_add:
+      - CHOWN
+      - DAC_OVERRIDE
+      - FOWNER
+      - SETGID
+      - SETUID
+    security_opt:
+      - no-new-privileges:true
+    stop_grace_period: 30s
+  postgres:
+    container_name: bookorbit-db
+    image: pgvector/pgvector:pg18-trixie
+    restart: unless-stopped
+    environment:
+      - POSTGRES_USER=bookorbit
+      - POSTGRES_PASSWORD=9461d085ae327cfb
+      - POSTGRES_DB=bookorbit
+      - PGDATA=/var/lib/postgresql/data/pgdata
+    volumes:
+      - source: /DATA/AppData/$AppID/postgres
+        target: /var/lib/postgresql/data
+        type: bind
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U bookorbit -d bookorbit"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+x-casaos:
+  icon: https://angyneko.github.io/CasaOS-AppStore-v2Flow/apps/com.bookorbit.bookorbit/assets/icon.png
+  id: com.bookorbit.bookorbit
+  index: /
+  main: app
+  port_map: "3000"
+  scheme: http
+  title:
+    custom: BookOrbit
+    en_US: BookOrbit
+  version: "latest"

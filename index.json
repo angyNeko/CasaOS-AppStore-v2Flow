@@ -1,7 +1,7 @@
 {
   "version": 2,
-  "updated_at": "2026-12-19T19:36:39Z",
-  "app_count": 5,
+  "updated_at": "2026-12-22T05:56:30Z",
+  "app_count": 8,
   "base_url": "https://angyneko.github.io/CasaOS-AppStore-v2Flow",
   "apps": [
     {
@@ -26,6 +26,26 @@
       "version": "1.0.0"
     },
     {
+      "id": "com.bookorbit.bookorbit",
+      "title": "BookOrbit",
+      "tagline": "Self-hosted eBook library and reader",
+      "category": "Media",
+      "categories": [
+        "media"
+      ],
+      "author": "bookorbit",
+      "developer": "bookorbit",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/com.bookorbit.bookorbit/assets/icon.png",
+      "thumbnail": "",
+      "compose_url": "/apps/com.bookorbit.bookorbit/docker-compose.yml",
+      "meta_url": "/apps/com.bookorbit.bookorbit/meta.json",
+      "content_hash": "732bd559"
+    },
+    {
       "id": "com.holyarrs.holyarrs",
       "title": "HolyArrs",
       "tagline": "All-in-one self-hosted media manager replacing the Arr stack",
@@ -44,7 +64,7 @@
       "thumbnail": "",
       "compose_url": "/apps/com.holyarrs.holyarrs/docker-compose.yml",
       "meta_url": "/apps/com.holyarrs.holyarrs/meta.json",
-      "content_hash": "a684d7f3",
+      "content_hash": "8630bf9d",
       "version": "1.0.0"
     },
     {
@@ -69,6 +89,47 @@
       "version": "1.0.0"
     },
     {
+      "id": "com.robertlordhood.chaptarr",
+      "title": "Chaptarr",
+      "tagline": "eBook and audiobook collection manager",
+      "category": "Media",
+      "categories": [
+        "media"
+      ],
+      "author": "robertlordhood",
+      "developer": "robertlordhood",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/com.robertlordhood.chaptarr/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/com.robertlordhood.chaptarr/docker-compose.yml",
+      "meta_url": "/apps/com.robertlordhood.chaptarr/meta.json",
+      "content_hash": "9c2e040c"
+    },
+    {
+      "id": "org.gotson.komga",
+      "title": "Komga",
+      "tagline": "Media server for comics, mangas and eBooks",
+      "category": "Media",
+      "categories": [
+        "media"
+      ],
+      "author": "gotson",
+      "developer": "gotson",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/org.gotson.komga/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/org.gotson.komga/docker-compose.yml",
+      "meta_url": "/apps/org.gotson.komga/meta.json",
+      "content_hash": "6e2cbbf2",
+      "version": "1.24.4"
+    },
+    {
       "id": "org.icewhale.pihole",
       "title": "Pi-hole",
       "tagline": "Network-wide Ad Blocking",
@@ -88,7 +149,7 @@
       "thumbnail": "/apps/org.icewhale.pihole/assets/thumbnaill.webp",
       "compose_url": "/apps/org.icewhale.pihole/docker-compose.yml",
       "meta_url": "/apps/org.icewhale.pihole/meta.json",
-      "content_hash": "94897166",
+      "content_hash": "d5b6b90f",
       "version": "2026.5.0"
     },
     {

@@ -1,0 +1,24 @@
+{
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "author": "bookorbit",
+  "category": "Media",
+  "description": "Self-hosted digital library for your eBooks. Organize, browse and read your collection in the browser, with metadata management, reading progress and optional read-aloud features.",
+  "developer": "bookorbit",
+  "hostname": "",
+  "tagline": "Self-hosted eBook library and reader",
+  "title": "BookOrbit",
+  "base_url": "https://angyneko.github.io/CasaOS-AppStore-v2Flow",
+  "id": "com.bookorbit.bookorbit",
+  "version": "latest",
+  "categories": [
+    "media"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 461986055,
+    "arm64": 462173345
+  }
+}

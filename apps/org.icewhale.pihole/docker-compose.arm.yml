@@ -18,7 +18,7 @@ services:
       FTLCONF_dns_listeningMode: all
       FTLCONF_webserver_api_password: casaos
       TZ: Asia/Taipei
-    image: pihole/pihole:latest@sha256:f68ce903dd1e4c281c8a45446276e34616b7ef0942c67ecfd9e237a57a8db98a
+    image: pihole/pihole:latest@sha256:3ff7400f95b4abb5e3ce505d5f8d968992adda1a132f6d755f9cdbabedaae44b
     network_mode: bridge
     ports:
       - protocol: tcp

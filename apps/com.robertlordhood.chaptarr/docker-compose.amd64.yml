@@ -1,0 +1,35 @@
+name: chaptarr
+services:
+  chaptarr:
+    container_name: chaptarr
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=$TZ
+      - UMASK=002
+    image: robertlordhood/chaptarr:latest@sha256:9ab87a0bd01ffc3c59797061e2c240f81230bd5f3e1a92ddc52522945a719de2
+    network_mode: bridge
+    ports:
+      - 8789:8789
+    restart: unless-stopped
+    volumes:
+      - source: /DATA/AppData/$AppID/config
+        target: /config
+        type: bind
+      - source: /DATA/Media/Books
+        target: /books
+        type: bind
+      - source: /DATA/Downloads
+        target: /downloads
+        type: bind
+x-casaos:
+  icon: https://angyneko.github.io/CasaOS-AppStore-v2Flow/apps/com.robertlordhood.chaptarr/assets/icon.svg
+  id: com.robertlordhood.chaptarr
+  index: /
+  main: chaptarr
+  port_map: "8789"
+  scheme: http
+  title:
+    custom: Chaptarr
+    en_US: Chaptarr
+  version: "latest"
