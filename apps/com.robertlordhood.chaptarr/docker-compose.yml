@@ -23,7 +23,7 @@ services:
         target: /downloads
         type: bind
 x-casaos:
-  icon: https://angyneko.github.io/CasaOS-AppStore-v2Flow/apps/com.robertlordhood.chaptarr/assets/icon.svg
+  icon: https://angyneko.github.io/CasaOS-AppStore-v2Flow/apps/com.robertlordhood.chaptarr/assets/icon.png
   id: com.robertlordhood.chaptarr
   index: /
   main: chaptarr

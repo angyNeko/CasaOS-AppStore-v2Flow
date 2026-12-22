@@ -8,6 +8,12 @@
   "description": "A media server for your comics, mangas, BDs, magazines and eBooks. Organize your libraries, read in the browser, and sync with OPDS and Kobo/KOReader compatible readers.",
   "developer": "gotson",
   "hostname": "",
+  "screenshot_link": [
+    "/apps/org.gotson.komga/assets/screenshot-1.webp",
+    "/apps/org.gotson.komga/assets/screenshot-2.webp",
+    "/apps/org.gotson.komga/assets/screenshot-3.webp",
+    "/apps/org.gotson.komga/assets/screenshot-4.webp"
+  ],
   "tagline": "Media server for comics, mangas and eBooks",
   "title": "Komga",
   "base_url": "https://angyneko.github.io/CasaOS-AppStore-v2Flow",

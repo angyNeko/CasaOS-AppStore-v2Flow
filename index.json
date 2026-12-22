@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updated_at": "2026-12-22T05:56:30Z",
+  "updated_at": "2026-12-22T06:12:56Z",
   "app_count": 8,
   "base_url": "https://angyneko.github.io/CasaOS-AppStore-v2Flow",
   "apps": [
@@ -22,7 +22,7 @@
       "thumbnail": "",
       "compose_url": "/apps/com.bigbeartechworld.immich/docker-compose.yml",
       "meta_url": "/apps/com.bigbeartechworld.immich/meta.json",
-      "content_hash": "58c5c6c5",
+      "content_hash": "51c0b919",
       "version": "1.0.0"
     },
     {
@@ -43,7 +43,7 @@
       "thumbnail": "",
       "compose_url": "/apps/com.bookorbit.bookorbit/docker-compose.yml",
       "meta_url": "/apps/com.bookorbit.bookorbit/meta.json",
-      "content_hash": "732bd559"
+      "content_hash": "8e3efdda"
     },
     {
       "id": "com.holyarrs.holyarrs",
@@ -102,11 +102,11 @@
         "amd64",
         "arm64"
       ],
-      "icon": "/apps/com.robertlordhood.chaptarr/assets/icon.svg",
+      "icon": "/apps/com.robertlordhood.chaptarr/assets/icon.png",
       "thumbnail": "",
       "compose_url": "/apps/com.robertlordhood.chaptarr/docker-compose.yml",
       "meta_url": "/apps/com.robertlordhood.chaptarr/meta.json",
-      "content_hash": "9c2e040c"
+      "content_hash": "3d1d567e"
     },
     {
       "id": "org.gotson.komga",
@@ -126,7 +126,7 @@
       "thumbnail": "",
       "compose_url": "/apps/org.gotson.komga/docker-compose.yml",
       "meta_url": "/apps/org.gotson.komga/meta.json",
-      "content_hash": "6e2cbbf2",
+      "content_hash": "2991b1ae",
       "version": "1.24.4"
     },
     {

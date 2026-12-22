@@ -8,6 +8,9 @@
   "description": "Self-hosted digital library for your eBooks. Organize, browse and read your collection in the browser, with metadata management, reading progress and optional read-aloud features.",
   "developer": "bookorbit",
   "hostname": "",
+  "screenshot_link": [
+    "/apps/com.bookorbit.bookorbit/assets/screenshot-1.webp"
+  ],
   "tagline": "Self-hosted eBook library and reader",
   "title": "BookOrbit",
   "base_url": "https://angyneko.github.io/CasaOS-AppStore-v2Flow",
