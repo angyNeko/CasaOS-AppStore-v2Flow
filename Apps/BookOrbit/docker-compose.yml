@@ -113,6 +113,8 @@ x-casaos:
   developer: bookorbit
   hostname: ""
   icon: /Apps/BookOrbit/icon.png
+  screenshot_link:
+    - /Apps/BookOrbit/screenshot-1.webp
   id: com.bookorbit.bookorbit
   index: /
   main: app

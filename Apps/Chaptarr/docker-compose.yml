@@ -62,7 +62,7 @@ x-casaos:
       your library automatically (a Readarr-style *arr app).
   developer: robertlordhood
   hostname: ""
-  icon: /Apps/Chaptarr/icon.svg
+  icon: /Apps/Chaptarr/icon.png
   id: com.robertlordhood.chaptarr
   index: /
   main: chaptarr

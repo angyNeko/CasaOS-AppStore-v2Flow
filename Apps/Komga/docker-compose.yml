@@ -78,6 +78,11 @@ x-casaos:
   developer: gotson
   hostname: ""
   icon: /Apps/Komga/icon.svg
+  screenshot_link:
+    - /Apps/Komga/screenshot-1.png
+    - /Apps/Komga/screenshot-2.png
+    - /Apps/Komga/screenshot-3.png
+    - /Apps/Komga/screenshot-4.png
   id: org.gotson.komga
   index: /
   main: komga

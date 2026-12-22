@@ -146,6 +146,10 @@ x-casaos:
   developer: immich-app
   hostname: ""
   icon: /Apps/Immich/icon.svg
+  screenshot_link:
+    - /Apps/Immich/screenshot-1.png
+    - /Apps/Immich/screenshot-2.png
+    - /Apps/Immich/screenshot-3.png
   id: com.bigbeartechworld.immich
   index: /
   main: immich-server
