@@ -1,0 +1,24 @@
+{
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "author": "bookorbit",
+  "category": "Media",
+  "description": "J-Novel Club metadata provider for BookOrbit. Requires BookOrbit to be installed first. After installing, add it in BookOrbit under Settings > Metadata > Providers > External using http://jnovelclub-provider.",
+  "developer": "bookorbit",
+  "hostname": "",
+  "tagline": "J-Novel Club metadata provider for BookOrbit",
+  "title": "J-Novel Club",
+  "base_url": "https://angyneko.github.io/CasaOS-AppStore-v2Flow",
+  "id": "com.bookorbit.jnovelclub",
+  "version": "0.1.0",
+  "categories": [
+    "media"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 1627657,
+    "arm64": 1542357
+  }
+}
