@@ -1,3 +1,4 @@
+name: pihole
 networks:
   default:
     name: pihole_default
@@ -181,7 +182,7 @@ x-casaos:
   docs: https://docs.pi-hole.net
   hostname: ""
   icon: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Pihole/icon.svg
-  id: org.icewhale.pihole
+  id: com.angyneko.pihole
   index: /admin
   is_uncontrolled: false
   main: pihole
@@ -198,14 +199,12 @@ x-casaos:
       container capability documentation.
 
   repo: https://github.com/pi-hole/pi-hole
-  repo_id: github.com@599ecafc
   require_memory: 256M
   scheme: http
   screenshot_link:
     - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Pihole/screenshot-1.jpg
     - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Pihole/screenshot-2.jpg
     - https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Pihole/screenshot-3.jpg
-  store_app_id: pihole
   support: https://discourse.pi-hole.net
   tagline:
     en_GB: Network-wide Advert Blocking
