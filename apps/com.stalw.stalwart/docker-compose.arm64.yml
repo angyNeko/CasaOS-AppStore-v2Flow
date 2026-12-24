@@ -6,7 +6,7 @@ services:
     network_mode: bridge
     ports:
       - 8085:8080
-      - 8443:443
+      - 8444:443
       - 25:25
       - 465:465
       - 587:587

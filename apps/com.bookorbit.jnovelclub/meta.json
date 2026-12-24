@@ -5,10 +5,14 @@
   ],
   "author": "bookorbit",
   "category": "Media",
-  "description": "J-Novel Club metadata provider for BookOrbit. Requires BookOrbit to be installed first. After installing, add it in BookOrbit under Settings > Metadata > Providers > External using http://jnovelclub-provider.",
+  "description": "J-Novel Club metadata provider for BookOrbit. Requires BookOrbit to be installed first. Listens on internal port 8080 (exposed on host port 8086).",
   "developer": "bookorbit",
   "hostname": "",
+  "repo": "https://github.com/bookorbit/bookorbit-metadata-providers",
   "tagline": "J-Novel Club metadata provider for BookOrbit",
+  "tips": {
+    "before_install": "- Install BookOrbit first so the `bookorbit-net` Docker network exists.\n- In BookOrbit, go to **Settings > Metadata > Providers > External providers > Add provider**.\n- Set the address to `http://jnovelclub-provider:8080` (and enable **Allow private address** if prompted).\n- Opening this app in ZimaOS loads `/provider/info` on port `8086` to verify it is running.\n"
+  },
   "title": "J-Novel Club",
   "base_url": "https://angyneko.github.io/CasaOS-AppStore-v2Flow",
   "id": "com.bookorbit.jnovelclub",

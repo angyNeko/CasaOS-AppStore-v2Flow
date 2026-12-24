@@ -1,10 +1,16 @@
 name: bookorbit
+networks:
+  bookorbit-net:
+    name: bookorbit-net
+    driver: bridge
 services:
   app:
     container_name: bookorbit-app
     image: ghcr.io/bookorbit/bookorbit:latest
     restart: unless-stopped
     init: true
+    networks:
+      - bookorbit-net
     environment:
       - NODE_ENV=production
       - PORT=3000
@@ -15,21 +21,25 @@ services:
       - POSTGRES_DB=bookorbit
       - JWT_SECRET=f212f00bba062cb6aaddaba3418499ef93f41d0666f24f04
       - SETUP_BOOTSTRAP_TOKEN=6719655ecb1e1dd410d655afa1534686e44104c54532bfa1
-      - APP_URL=http://zimaos.local:3000
-      - TZ=$TZ
+      - BOOK_REQUEST_ENCRYPTION_KEY=b52054d09153d8fdfa9cff1a623b3648bd8f9655acaefba95765ed0a5cd62e41
+      - APP_URL=http://zimaos.local:59499
+      - TZ=Asia/Manila
       - PUID=1000
       - PGID=1000
     depends_on:
       postgres:
         condition: service_healthy
     ports:
-      - 3000:3000
+      - 59499:3000
     volumes:
       - source: /DATA/Media/Books
         target: /books
         type: bind
       - source: /DATA/AppData/$AppID/app
         target: /data
+        type: bind
+      - source: /DATA/Downloads
+        target: /downloads
         type: bind
     read_only: true
     tmpfs:
@@ -49,6 +59,10 @@ services:
     container_name: bookorbit-db
     image: pgvector/pgvector:pg18-trixie
     restart: unless-stopped
+    networks:
+      - bookorbit-net
+    shm_size: 256m
+    stop_grace_period: 30s
     environment:
       - POSTGRES_USER=bookorbit
       - POSTGRES_PASSWORD=9461d085ae327cfb
@@ -69,7 +83,7 @@ x-casaos:
   id: com.bookorbit.bookorbit
   index: /
   main: app
-  port_map: "3000"
+  port_map: "59499"
   scheme: http
   title:
     custom: BookOrbit

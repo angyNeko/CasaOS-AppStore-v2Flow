@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updated_at": "2026-12-24T02:31:12Z",
+  "updated_at": "2026-12-24T02:39:49Z",
   "app_count": 12,
   "base_url": "https://angyneko.github.io/CasaOS-AppStore-v2Flow",
   "apps": [
@@ -86,7 +86,7 @@
       "thumbnail": "",
       "compose_url": "/apps/com.bookorbit.bookorbit/docker-compose.yml",
       "meta_url": "/apps/com.bookorbit.bookorbit/meta.json",
-      "content_hash": "8e3efdda"
+      "content_hash": "3594891d"
     },
     {
       "id": "com.bookorbit.jnovelclub",
@@ -106,7 +106,7 @@
       "thumbnail": "",
       "compose_url": "/apps/com.bookorbit.jnovelclub/docker-compose.yml",
       "meta_url": "/apps/com.bookorbit.jnovelclub/meta.json",
-      "content_hash": "9200981e",
+      "content_hash": "1414dbbb",
       "version": "0.1.0"
     },
     {
@@ -190,7 +190,7 @@
       "thumbnail": "",
       "compose_url": "/apps/com.stalw.stalwart/docker-compose.yml",
       "meta_url": "/apps/com.stalw.stalwart/meta.json",
-      "content_hash": "dd5c86bb"
+      "content_hash": "ff9e9856"
     },
     {
       "id": "org.forgejo.forgejo",

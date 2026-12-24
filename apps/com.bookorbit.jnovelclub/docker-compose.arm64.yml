@@ -5,24 +5,26 @@ services:
     image: ghcr.io/bookorbit/jnovelclub-provider:0.1.0@sha256:e2a98affabb3371d8b20eb44860c1adeb93a379982c355bdd20d121c5379d56d
     restart: unless-stopped
     init: true
+    ports:
+      - 8086:8080
     networks:
-      - bookorbit
+      - bookorbit-net
     read_only: true
-    tmpfs:
-      - /tmp
     cap_drop:
       - ALL
     security_opt:
       - no-new-privileges:true
 networks:
-  bookorbit:
-    name: bookorbit_default
+  bookorbit-net:
+    name: bookorbit-net
     external: true
 x-casaos:
   icon: https://angyneko.github.io/CasaOS-AppStore-v2Flow/apps/com.bookorbit.jnovelclub/assets/icon.png
   id: com.bookorbit.jnovelclub
-  index: /
+  index: /provider/info
   main: jnovelclub
+  port_map: "8086"
+  scheme: http
   title:
     custom: J-Novel Club
     en_US: J-Novel Club
