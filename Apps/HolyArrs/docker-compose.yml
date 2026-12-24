@@ -87,6 +87,9 @@ x-casaos:
   developer: HolyArrs
   hostname: ""
   icon: /Apps/HolyArrs/icon.svg
+  screenshot_link:
+    - /Apps/HolyArrs/screenshot-1.webp
+    - /Apps/HolyArrs/screenshot-2.png
   id: com.holyarrs.holyarrs
   index: /
   main: holyarrs

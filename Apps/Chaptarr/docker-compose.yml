@@ -63,6 +63,9 @@ x-casaos:
   developer: robertlordhood
   hostname: ""
   icon: /Apps/Chaptarr/icon.png
+  screenshot_link:
+    - /Apps/Chaptarr/screenshot-1.png
+    - /Apps/Chaptarr/screenshot-2.png
   id: com.robertlordhood.chaptarr
   index: /
   main: chaptarr

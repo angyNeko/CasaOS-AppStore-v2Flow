@@ -1,0 +1,140 @@
+name: forgejo
+services:
+  forgejo:
+    container_name: forgejo
+    environment:
+      - USER_UID=1000
+      - USER_GID=1000
+      - FORGEJO__server__SSH_PORT=2222
+      - FORGEJO__actions__ENABLED=true
+    image: codeberg.org/forgejo/forgejo:17
+    ports:
+      - 3080:3000
+      - 2222:22
+    restart: unless-stopped
+    volumes:
+      - source: /DATA/AppData/$AppID/data
+        target: /data
+        type: bind
+      - source: /etc/localtime
+        target: /etc/localtime
+        type: bind
+        read_only: true
+    x-casaos:
+      envs:
+        - container: USER_UID
+          description:
+            en_US: User ID that owns the repository files
+        - container: USER_GID
+          description:
+            en_US: Group ID that owns the repository files
+        - container: FORGEJO__server__SSH_PORT
+          description:
+            en_US: SSH port shown in clone URLs (must match the host SSH port)
+      ports:
+        - container: "3000"
+          description:
+            en_US: Web interface port
+        - container: "22"
+          description:
+            en_US: Git over SSH port
+      volumes:
+        - container: /data
+          description:
+            en_US: Repositories, database and configuration
+        - container: /etc/localtime
+          description:
+            en_US: Host time
+
+  runner:
+    container_name: forgejo-runner
+    depends_on:
+      - forgejo
+    environment:
+      - RUNNER_TOKEN=
+      - RUNNER_NAME=casaos-runner
+      - RUNNER_LABELS=ubuntu-latest:docker://ghcr.io/catthehacker/ubuntu:act-latest,docker:docker://node:20-bookworm
+    image: data.forgejo.org/forgejo/runner:13
+    user: "0:0"
+    command:
+      - sh
+      - -c
+      - |
+        cd /data
+        [ -f config.yml ] || forgejo-runner generate-config | sed 's/^\(\s*network:\).*/\1 forgejo_default/' > config.yml
+        while [ ! -f .runner ]; do
+          if [ -n "$$RUNNER_TOKEN" ]; then
+            forgejo-runner register --no-interactive --config config.yml \
+              --instance http://forgejo:3000 --token "$$RUNNER_TOKEN" \
+              --name "$$RUNNER_NAME" --labels "$$RUNNER_LABELS" && break
+          else
+            echo "Waiting for RUNNER_TOKEN. Get one in Forgejo: Site Administration > Actions > Runners > Create new runner."
+          fi
+          sleep 30
+        done
+        exec forgejo-runner daemon --config config.yml
+    restart: unless-stopped
+    volumes:
+      - source: /DATA/AppData/$AppID/runner
+        target: /data
+        type: bind
+      - source: /var/run/docker.sock
+        target: /var/run/docker.sock
+        type: bind
+    x-casaos:
+      envs:
+        - container: RUNNER_TOKEN
+          description:
+            en_US: Runner registration token from Forgejo (Site Administration > Actions > Runners)
+        - container: RUNNER_NAME
+          description:
+            en_US: Name shown for this runner in Forgejo
+        - container: RUNNER_LABELS
+          description:
+            en_US: Labels mapping runs-on values to Docker images
+      volumes:
+        - container: /data
+          description:
+            en_US: Runner registration and config
+        - container: /var/run/docker.sock
+          description:
+            en_US: Docker socket used to start job containers
+x-casaos:
+  architectures:
+    - amd64
+    - arm64
+  author: angyNeko
+  category: Developer
+  description:
+    en_US: >-
+      Forgejo is a lightweight, community-run self-hosted Git service with
+      issues, pull requests, packages and a built-in CI system (Forgejo
+      Actions) that uses GitHub Actions workflow syntax. This app bundles a
+      Forgejo runner so workflows in .forgejo/workflows or .github/workflows
+      run on this server.
+  developer: Forgejo
+  hostname: ""
+  icon: /Apps/Forgejo/icon.svg
+  screenshot_link:
+    - /Apps/Forgejo/screenshot-1.png
+    - /Apps/Forgejo/screenshot-2.png
+  id: org.forgejo.forgejo
+  index: /
+  main: forgejo
+  port_map: "3080"
+  repo: https://codeberg.org/forgejo/forgejo
+  scheme: http
+  tagline:
+    en_US: Self-hosted Git with GitHub-compatible Actions
+  tips:
+    before_install:
+      en_US: |
+        1. Install, open the web UI and finish the setup wizard. Set "Server Domain" and "Base URL" to this server's LAN address (e.g. http://192.168.1.10:3080/).
+        2. Go to Site Administration > Actions > Runners > Create new runner and copy the token.
+        3. Edit this app, paste the token into RUNNER_TOKEN on the runner container, and save.
+        The runner has access to the host Docker socket, which gives it full control of this server. Only run workflows you trust.
+  title:
+    custom: Forgejo
+    en_US: Forgejo
+  version: "17"
+  website: https://forgejo.org/

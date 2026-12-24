@@ -1,0 +1,45 @@
+name: it-tools
+services:
+  it-tools:
+    container_name: it-tools
+    image: ghcr.io/sharevb/it-tools:latest
+    network_mode: bridge
+    ports:
+      - 8082:8080
+    restart: unless-stopped
+    x-casaos:
+      ports:
+        - container: "8080"
+          description:
+            en_US: Web Interface Port
+x-casaos:
+  architectures:
+    - amd64
+    - arm64
+  author: angyNeko
+  category: Developer
+  description:
+    en_US: >-
+      Collection of handy online tools for developers and IT professionals,
+      with great UX. Includes token generators, hashers, encoders/decoders,
+      converters, networking calculators, regex testers, Docker/cron helpers,
+      and more — all running locally in your browser. Uses the actively
+      maintained sharevb/it-tools fork.
+  developer: sharevb (fork of CorentinTh)
+  hostname: ""
+  icon: /Apps/IT-Tools/icon.svg
+  id: com.angyneko.it-tools
+  index: /
+  main: it-tools
+  port_map: "8082"
+  repo: https://github.com/sharevb/it-tools
+  scheme: http
+  screenshot_link:
+    - /Apps/IT-Tools/screenshot-1.png
+  tagline:
+    en_US: Collection of handy online tools for developers
+  title:
+    custom: IT-Tools
+    en_US: IT-Tools
+  version: "latest"
+  website: https://sharevb-it-tools.vercel.app/

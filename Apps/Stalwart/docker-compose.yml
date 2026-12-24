@@ -1,0 +1,81 @@
+name: stalwart
+services:
+  stalwart:
+    container_name: stalwart
+    image: stalwartlabs/stalwart:latest
+    network_mode: bridge
+    ports:
+      - 8085:8080
+      - 8443:443
+      - 25:25
+      - 465:465
+      - 587:587
+      - 993:993
+      - 4190:4190
+    restart: unless-stopped
+    volumes:
+      - source: /DATA/AppData/$AppID/data
+        target: /opt/stalwart
+        type: bind
+    x-casaos:
+      ports:
+        - container: "8080"
+          description:
+            en_US: Web admin (HTTP)
+        - container: "443"
+          description:
+            en_US: Web admin, JMAP and webmail (HTTPS)
+        - container: "25"
+          description:
+            en_US: SMTP - receiving mail from other servers
+        - container: "465"
+          description:
+            en_US: SMTP submission (implicit TLS) for mail clients
+        - container: "587"
+          description:
+            en_US: SMTP submission (STARTTLS) for mail clients
+        - container: "993"
+          description:
+            en_US: IMAP over TLS for mail clients
+        - container: "4190"
+          description:
+            en_US: ManageSieve (mail filter rules)
+      volumes:
+        - container: /opt/stalwart
+          description:
+            en_US: Configuration, mail storage and certificates
+x-casaos:
+  architectures:
+    - amd64
+    - arm64
+  author: angyNeko
+  category: Network
+  description:
+    en_US: >-
+      Stalwart is an all-in-one mail server written in Rust, supporting SMTP,
+      IMAP, POP3, JMAP and ManageSieve, with built-in spam filtering, DKIM,
+      SPF, DMARC, automatic TLS certificates and a web admin interface.
+  developer: Stalwart Labs
+  hostname: ""
+  icon: /Apps/Stalwart/icon.svg
+  screenshot_link:
+    - /Apps/Stalwart/screenshot-1.webp
+    - /Apps/Stalwart/screenshot-2.webp
+  id: com.stalw.stalwart
+  index: /login
+  main: stalwart
+  port_map: "8085"
+  repo: https://github.com/stalwartlabs/stalwart
+  scheme: http
+  tagline:
+    en_US: All-in-one self-hosted mail server
+  tips:
+    before_install:
+      en_US: |
+        The admin password is randomly generated on first start. Find it in the app's logs: "Your administrator account is 'admin' with password '...'".
+        Running a public mail server requires a domain with MX, SPF, DKIM and DMARC DNS records, inbound port 25 forwarded to this server, and ideally reverse DNS for your IP. Many home ISPs block port 25; you may need an SMTP relay for outgoing mail.
+  title:
+    custom: Stalwart Mail
+    en_US: Stalwart Mail
+  version: "latest"
+  website: https://stalw.art/

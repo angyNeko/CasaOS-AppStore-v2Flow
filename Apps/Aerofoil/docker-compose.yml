@@ -71,6 +71,9 @@ x-casaos:
   developer: luketanti
   hostname: ""
   icon: /Apps/Aerofoil/icon.svg
+  screenshot_link:
+    - /Apps/Aerofoil/screenshot-1.png
+    - /Apps/Aerofoil/screenshot-2.png
   id: com.luketanti.aerofoil
   index: /
   main: aerofoil

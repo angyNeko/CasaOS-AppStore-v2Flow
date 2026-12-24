@@ -74,6 +74,9 @@ x-casaos:
   docs: https://docs.linuxserver.io/images/docker-calibre/
   hostname: ""
   icon: /Apps/Calibre/icon.svg
+  screenshot_link:
+    - /Apps/Calibre/screenshot-1.jpg
+    - /Apps/Calibre/screenshot-2.jpg
   id: org.linuxserver.calibre
   index: /
   main: calibre
