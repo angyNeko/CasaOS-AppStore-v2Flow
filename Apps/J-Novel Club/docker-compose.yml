@@ -5,19 +5,23 @@ services:
     image: ghcr.io/bookorbit/jnovelclub-provider:0.1.0
     restart: unless-stopped
     init: true
+    ports:
+      - 8086:8080
     networks:
-      - bookorbit
+      - bookorbit-net
     read_only: true
-    tmpfs:
-      - /tmp
     cap_drop:
       - ALL
     security_opt:
       - no-new-privileges:true
-    x-casaos: {}
+    x-casaos:
+      ports:
+        - container: "8080"
+          description:
+            en_US: Metadata Provider API Port
 networks:
-  bookorbit:
-    name: bookorbit_default
+  bookorbit-net:
+    name: bookorbit-net
     external: true
 x-casaos:
   architectures:
@@ -27,16 +31,25 @@ x-casaos:
   category: Media
   description:
     en_US: J-Novel Club metadata provider for BookOrbit. Requires BookOrbit to be
-      installed first. After installing, add it in BookOrbit under Settings >
-      Metadata > Providers > External using http://jnovelclub-provider.
+      installed first. Listens on internal port 8080 (exposed on host port 8086).
   developer: bookorbit
   hostname: ""
   icon: /Apps/BookOrbit/icon.png
   id: com.bookorbit.jnovelclub
-  index: /
+  index: /provider/info
   main: jnovelclub
+  port_map: "8086"
+  repo: https://github.com/bookorbit/bookorbit-metadata-providers
+  scheme: http
   tagline:
     en_US: J-Novel Club metadata provider for BookOrbit
+  tips:
+    before_install:
+      en_US: |
+        - Install BookOrbit first so the `bookorbit-net` Docker network exists.
+        - In BookOrbit, go to **Settings > Metadata > Providers > External providers > Add provider**.
+        - Set the address to `http://jnovelclub-provider:8080` (and enable **Allow private address** if prompted).
+        - Opening this app in ZimaOS loads `/provider/info` on port `8086` to verify it is running.
   title:
     custom: J-Novel Club
     en_US: J-Novel Club
