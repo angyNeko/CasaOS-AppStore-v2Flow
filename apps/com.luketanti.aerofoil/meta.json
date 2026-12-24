@@ -8,6 +8,10 @@
   "description": "Personal Library Manager that turns your library into a fully customizable, self-hosted Remote.",
   "developer": "luketanti",
   "hostname": "",
+  "screenshot_link": [
+    "/apps/com.luketanti.aerofoil/assets/screenshot-1.webp",
+    "/apps/com.luketanti.aerofoil/assets/screenshot-2.webp"
+  ],
   "tagline": "Personal library manager and self-hosted remote",
   "title": "AeroFoil",
   "base_url": "https://angyneko.github.io/CasaOS-AppStore-v2Flow",

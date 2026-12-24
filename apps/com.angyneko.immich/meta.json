@@ -3,22 +3,21 @@
     "amd64",
     "arm64"
   ],
-  "author": "BigBearTechWorld",
+  "author": "angyNeko",
   "category": "Media",
   "description": "Self-hosted photo and video storage.",
   "developer": "immich-app",
   "hostname": "",
   "screenshot_link": [
-    "/apps/com.bigbeartechworld.immich/assets/screenshot-1.webp",
-    "/apps/com.bigbeartechworld.immich/assets/screenshot-2.webp",
-    "/apps/com.bigbeartechworld.immich/assets/screenshot-3.webp"
+    "/apps/com.angyneko.immich/assets/screenshot-1.webp",
+    "/apps/com.angyneko.immich/assets/screenshot-2.webp",
+    "/apps/com.angyneko.immich/assets/screenshot-3.webp"
   ],
-  "repo_id": "github.com@ccc18c81",
   "tagline": "Immich - Self-hosted photo and video management",
   "thumbnail": "",
   "title": "Immich",
   "base_url": "https://angyneko.github.io/CasaOS-AppStore-v2Flow",
-  "id": "com.bigbeartechworld.immich",
+  "id": "com.angyneko.immich",
   "version": "1.0.0",
   "categories": [
     "media"

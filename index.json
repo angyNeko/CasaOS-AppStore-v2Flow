@@ -1,29 +1,72 @@
 {
   "version": 2,
-  "updated_at": "2026-12-23T15:41:38Z",
-  "app_count": 9,
+  "updated_at": "2026-12-24T02:31:12Z",
+  "app_count": 12,
   "base_url": "https://angyneko.github.io/CasaOS-AppStore-v2Flow",
   "apps": [
     {
-      "id": "com.bigbeartechworld.immich",
+      "id": "com.angyneko.immich",
       "title": "Immich",
       "tagline": "Immich - Self-hosted photo and video management",
       "category": "Media",
       "categories": [
         "media"
       ],
-      "author": "BigBearTechWorld",
+      "author": "angyNeko",
       "developer": "immich-app",
       "architectures": [
         "amd64",
         "arm64"
       ],
-      "icon": "/apps/com.bigbeartechworld.immich/assets/icon.svg",
+      "icon": "/apps/com.angyneko.immich/assets/icon.svg",
       "thumbnail": "",
-      "compose_url": "/apps/com.bigbeartechworld.immich/docker-compose.yml",
-      "meta_url": "/apps/com.bigbeartechworld.immich/meta.json",
-      "content_hash": "51c0b919",
+      "compose_url": "/apps/com.angyneko.immich/docker-compose.yml",
+      "meta_url": "/apps/com.angyneko.immich/meta.json",
+      "content_hash": "4a3493bc",
       "version": "1.0.0"
+    },
+    {
+      "id": "com.angyneko.it-tools",
+      "title": "IT-Tools",
+      "tagline": "Collection of handy online tools for developers",
+      "category": "Developer",
+      "categories": [
+        "developer"
+      ],
+      "author": "angyNeko",
+      "developer": "sharevb (fork of CorentinTh)",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/com.angyneko.it-tools/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/com.angyneko.it-tools/docker-compose.yml",
+      "meta_url": "/apps/com.angyneko.it-tools/meta.json",
+      "content_hash": "ac412cbb"
+    },
+    {
+      "id": "com.angyneko.pihole",
+      "title": "Pi-hole",
+      "tagline": "Network-wide Ad Blocking",
+      "category": "angyNeko",
+      "categories": [
+        "angyneko"
+      ],
+      "author": "angyNeko",
+      "developer": "angyNeko",
+      "architectures": [
+        "amd64",
+        "arm64",
+        "386",
+        "arm"
+      ],
+      "icon": "/apps/com.angyneko.pihole/assets/icon.svg",
+      "thumbnail": "/apps/com.angyneko.pihole/assets/thumbnaill.webp",
+      "compose_url": "/apps/com.angyneko.pihole/docker-compose.yml",
+      "meta_url": "/apps/com.angyneko.pihole/meta.json",
+      "content_hash": "91a18084",
+      "version": "2026.5.0"
     },
     {
       "id": "com.bookorbit.bookorbit",
@@ -85,7 +128,7 @@
       "thumbnail": "",
       "compose_url": "/apps/com.holyarrs.holyarrs/docker-compose.yml",
       "meta_url": "/apps/com.holyarrs.holyarrs/meta.json",
-      "content_hash": "8630bf9d",
+      "content_hash": "55964bbc",
       "version": "1.0.0"
     },
     {
@@ -106,7 +149,7 @@
       "thumbnail": "",
       "compose_url": "/apps/com.luketanti.aerofoil/docker-compose.yml",
       "meta_url": "/apps/com.luketanti.aerofoil/meta.json",
-      "content_hash": "ea5d02e2",
+      "content_hash": "805d3120",
       "version": "1.0.0"
     },
     {
@@ -127,7 +170,47 @@
       "thumbnail": "",
       "compose_url": "/apps/com.robertlordhood.chaptarr/docker-compose.yml",
       "meta_url": "/apps/com.robertlordhood.chaptarr/meta.json",
-      "content_hash": "3d1d567e"
+      "content_hash": "5cea3d86"
+    },
+    {
+      "id": "com.stalw.stalwart",
+      "title": "Stalwart Mail",
+      "tagline": "All-in-one self-hosted mail server",
+      "category": "Network",
+      "categories": [
+        "network"
+      ],
+      "author": "angyNeko",
+      "developer": "Stalwart Labs",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/com.stalw.stalwart/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/com.stalw.stalwart/docker-compose.yml",
+      "meta_url": "/apps/com.stalw.stalwart/meta.json",
+      "content_hash": "dd5c86bb"
+    },
+    {
+      "id": "org.forgejo.forgejo",
+      "title": "Forgejo",
+      "tagline": "Self-hosted Git with GitHub-compatible Actions",
+      "category": "Developer",
+      "categories": [
+        "developer"
+      ],
+      "author": "angyNeko",
+      "developer": "Forgejo",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/org.forgejo.forgejo/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/org.forgejo.forgejo/docker-compose.yml",
+      "meta_url": "/apps/org.forgejo.forgejo/meta.json",
+      "content_hash": "cc7fd901"
     },
     {
       "id": "org.gotson.komga",
@@ -151,29 +234,6 @@
       "version": "1.24.4"
     },
     {
-      "id": "org.icewhale.pihole",
-      "title": "Pi-hole",
-      "tagline": "Network-wide Ad Blocking",
-      "category": "angyNeko",
-      "categories": [
-        "angyneko"
-      ],
-      "author": "angyNeko",
-      "developer": "angyNeko",
-      "architectures": [
-        "amd64",
-        "arm64",
-        "386",
-        "arm"
-      ],
-      "icon": "/apps/org.icewhale.pihole/assets/icon.svg",
-      "thumbnail": "/apps/org.icewhale.pihole/assets/thumbnaill.webp",
-      "compose_url": "/apps/org.icewhale.pihole/docker-compose.yml",
-      "meta_url": "/apps/org.icewhale.pihole/meta.json",
-      "content_hash": "d5b6b90f",
-      "version": "2026.5.0"
-    },
-    {
       "id": "org.linuxserver.calibre",
       "title": "Calibre",
       "tagline": "Powerful e-book manager and content server",
@@ -191,7 +251,7 @@
       "thumbnail": "",
       "compose_url": "/apps/org.linuxserver.calibre/docker-compose.yml",
       "meta_url": "/apps/org.linuxserver.calibre/meta.json",
-      "content_hash": "73c883bc",
+      "content_hash": "a7c1e004",
       "version": "1.0.0"
     }
   ]

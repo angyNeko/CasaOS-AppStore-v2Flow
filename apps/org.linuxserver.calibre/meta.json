@@ -9,6 +9,10 @@
   "developer": "linuxserver",
   "docs": "https://docs.linuxserver.io/images/docker-calibre/",
   "hostname": "",
+  "screenshot_link": [
+    "/apps/org.linuxserver.calibre/assets/screenshot-1.webp",
+    "/apps/org.linuxserver.calibre/assets/screenshot-2.webp"
+  ],
   "repo": "https://github.com/linuxserver/docker-calibre",
   "tagline": "Powerful e-book manager and content server",
   "tips": {

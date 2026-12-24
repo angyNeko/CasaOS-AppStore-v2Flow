@@ -8,6 +8,10 @@
   "description": "eBook and audiobook collection manager for Usenet and BitTorrent users. Monitors authors and books, grabs new releases, and organizes your library automatically (a Readarr-style *arr app).",
   "developer": "robertlordhood",
   "hostname": "",
+  "screenshot_link": [
+    "/apps/com.robertlordhood.chaptarr/assets/screenshot-1.webp",
+    "/apps/com.robertlordhood.chaptarr/assets/screenshot-2.webp"
+  ],
   "tagline": "eBook and audiobook collection manager",
   "title": "Chaptarr",
   "base_url": "https://angyneko.github.io/CasaOS-AppStore-v2Flow",

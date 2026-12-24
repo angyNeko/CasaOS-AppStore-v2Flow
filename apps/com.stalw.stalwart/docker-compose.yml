@@ -1,0 +1,30 @@
+name: stalwart
+services:
+  stalwart:
+    container_name: stalwart
+    image: stalwartlabs/stalwart:latest
+    network_mode: bridge
+    ports:
+      - 8085:8080
+      - 8443:443
+      - 25:25
+      - 465:465
+      - 587:587
+      - 993:993
+      - 4190:4190
+    restart: unless-stopped
+    volumes:
+      - source: /DATA/AppData/$AppID/data
+        target: /opt/stalwart
+        type: bind
+x-casaos:
+  icon: https://angyneko.github.io/CasaOS-AppStore-v2Flow/apps/com.stalw.stalwart/assets/icon.svg
+  id: com.stalw.stalwart
+  index: /login
+  main: stalwart
+  port_map: "8085"
+  scheme: http
+  title:
+    custom: Stalwart Mail
+    en_US: Stalwart Mail
+  version: "latest"

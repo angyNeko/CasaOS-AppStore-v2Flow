@@ -6,7 +6,7 @@ services:
       - PUID=1000
       - PGID=1000
       - TZ=Asia/Taipei
-    image: holyarrs/holyarrs:latest@sha256:0c232e7d3fdd9c20d1ec9690e5fd975ec00e7bec2174036de938b9b1a23f760f
+    image: holyarrs/holyarrs:latest@sha256:5da2e4a9063374c55e5a6d5cfea6af3a889ff047c1fedcfb5cd9db556884f4df
     network_mode: bridge
     ports:
       - 6262:6262

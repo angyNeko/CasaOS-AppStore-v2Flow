@@ -1,0 +1,33 @@
+{
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "author": "angyNeko",
+  "category": "Network",
+  "description": "Stalwart is an all-in-one mail server written in Rust, supporting SMTP, IMAP, POP3, JMAP and ManageSieve, with built-in spam filtering, DKIM, SPF, DMARC, automatic TLS certificates and a web admin interface.",
+  "developer": "Stalwart Labs",
+  "hostname": "",
+  "screenshot_link": [
+    "/apps/com.stalw.stalwart/assets/screenshot-1.webp",
+    "/apps/com.stalw.stalwart/assets/screenshot-2.webp"
+  ],
+  "repo": "https://github.com/stalwartlabs/stalwart",
+  "tagline": "All-in-one self-hosted mail server",
+  "tips": {
+    "before_install": "The admin password is randomly generated on first start. Find it in the app's logs: \"Your administrator account is 'admin' with password '...'\".\nRunning a public mail server requires a domain with MX, SPF, DKIM and DMARC DNS records, inbound port 25 forwarded to this server, and ideally reverse DNS for your IP. Many home ISPs block port 25; you may need an SMTP relay for outgoing mail.\n"
+  },
+  "website": "https://stalw.art/",
+  "title": "Stalwart Mail",
+  "base_url": "https://angyneko.github.io/CasaOS-AppStore-v2Flow",
+  "id": "com.stalw.stalwart",
+  "version": "latest",
+  "categories": [
+    "network"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 154081119,
+    "arm64": 146348795
+  }
+}

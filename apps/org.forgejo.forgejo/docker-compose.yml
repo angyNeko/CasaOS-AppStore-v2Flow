@@ -1,0 +1,68 @@
+name: forgejo
+services:
+  forgejo:
+    container_name: forgejo
+    environment:
+      - USER_UID=1000
+      - USER_GID=1000
+      - FORGEJO__server__SSH_PORT=2222
+      - FORGEJO__actions__ENABLED=true
+    image: codeberg.org/forgejo/forgejo:17
+    ports:
+      - 3080:3000
+      - 2222:22
+    restart: unless-stopped
+    volumes:
+      - source: /DATA/AppData/$AppID/data
+        target: /data
+        type: bind
+      - source: /etc/localtime
+        target: /etc/localtime
+        type: bind
+        read_only: true
+  runner:
+    container_name: forgejo-runner
+    depends_on:
+      - forgejo
+    environment:
+      - RUNNER_TOKEN=
+      - RUNNER_NAME=casaos-runner
+      - RUNNER_LABELS=ubuntu-latest:docker://ghcr.io/catthehacker/ubuntu:act-latest,docker:docker://node:20-bookworm
+    image: data.forgejo.org/forgejo/runner:13
+    user: "0:0"
+    command:
+      - sh
+      - -c
+      - |
+        cd /data
+        [ -f config.yml ] || forgejo-runner generate-config | sed 's/^\(\s*network:\).*/\1 forgejo_default/' > config.yml
+        while [ ! -f .runner ]; do
+          if [ -n "$$RUNNER_TOKEN" ]; then
+            forgejo-runner register --no-interactive --config config.yml \
+              --instance http://forgejo:3000 --token "$$RUNNER_TOKEN" \
+              --name "$$RUNNER_NAME" --labels "$$RUNNER_LABELS" && break
+          else
+            echo "Waiting for RUNNER_TOKEN. Get one in Forgejo: Site Administration > Actions > Runners > Create new runner."
+          fi
+          sleep 30
+        done
+        exec forgejo-runner daemon --config config.yml
+    restart: unless-stopped
+    volumes:
+      - source: /DATA/AppData/$AppID/runner
+        target: /data
+        type: bind
+      - source: /var/run/docker.sock
+        target: /var/run/docker.sock
+        type: bind
+x-casaos:
+  icon: https://angyneko.github.io/CasaOS-AppStore-v2Flow/apps/org.forgejo.forgejo/assets/icon.svg
+  id: org.forgejo.forgejo
+  index: /
+  main: forgejo
+  port_map: "3080"
+  scheme: http
+  title:
+    custom: Forgejo
+    en_US: Forgejo
+  version: "17"

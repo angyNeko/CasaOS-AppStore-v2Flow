@@ -13,16 +13,15 @@
   "hostname": "",
   "is_uncontrolled": false,
   "repo": "https://github.com/pi-hole/pi-hole",
-  "repo_id": "github.com@599ecafc",
   "require_memory": "256M",
   "screenshot_link": [
-    "/apps/org.icewhale.pihole/assets/screenshot-1.webp",
-    "/apps/org.icewhale.pihole/assets/screenshot-2.webp",
-    "/apps/org.icewhale.pihole/assets/screenshot-3.webp"
+    "/apps/com.angyneko.pihole/assets/screenshot-1.webp",
+    "/apps/com.angyneko.pihole/assets/screenshot-2.webp",
+    "/apps/com.angyneko.pihole/assets/screenshot-3.webp"
   ],
   "support": "https://discourse.pi-hole.net",
   "tagline": "Network-wide Ad Blocking",
-  "thumbnail": "/apps/org.icewhale.pihole/assets/thumbnaill.webp",
+  "thumbnail": "/apps/com.angyneko.pihole/assets/thumbnaill.webp",
   "tips": {
     "before_install": "Default password: `casaos`\n"
   },
@@ -31,7 +30,7 @@
   "title": "Pi-hole",
   "release_note": "- Docker image 2026.05.0 refreshes the Pi-hole container build and updates container capability documentation.",
   "base_url": "https://angyneko.github.io/CasaOS-AppStore-v2Flow",
-  "id": "org.icewhale.pihole",
+  "id": "com.angyneko.pihole",
   "version": "2026.5.0",
   "categories": [
     "angyneko"

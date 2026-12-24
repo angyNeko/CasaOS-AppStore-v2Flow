@@ -1,0 +1,20 @@
+name: it-tools
+services:
+  it-tools:
+    container_name: it-tools
+    image: ghcr.io/sharevb/it-tools:latest@sha256:d0b899e91d3510ac1ed234eeba9d7a74eba2d34d108684b471518d52dc9a7ab3
+    network_mode: bridge
+    ports:
+      - 8082:8080
+    restart: unless-stopped
+x-casaos:
+  icon: https://angyneko.github.io/CasaOS-AppStore-v2Flow/apps/com.angyneko.it-tools/assets/icon.svg
+  id: com.angyneko.it-tools
+  index: /
+  main: it-tools
+  port_map: "8082"
+  scheme: http
+  title:
+    custom: IT-Tools
+    en_US: IT-Tools
+  version: "latest"

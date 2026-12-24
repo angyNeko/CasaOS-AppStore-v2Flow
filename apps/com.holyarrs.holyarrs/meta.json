@@ -9,6 +9,10 @@
   "description": "HolyArrs is an all-in-one, self-hosted media management application designed to replace the traditional Arr stack (Sonarr, Radarr, Lidarr, Prowlarr, Bazarr, and Overseerr/Seerr) in a single container. It combines browsing, requesting, downloading, subtitle management, and library tracking in one unified interface.",
   "developer": "HolyArrs",
   "hostname": "",
+  "screenshot_link": [
+    "/apps/com.holyarrs.holyarrs/assets/screenshot-1.webp",
+    "/apps/com.holyarrs.holyarrs/assets/screenshot-2.webp"
+  ],
   "repo": "https://github.com/HolyArrs/HolyArrs",
   "tagline": "All-in-one self-hosted media manager replacing the Arr stack",
   "website": "https://holyarrs.com/",
@@ -21,8 +25,8 @@
   ],
   "min_memory": 0,
   "min_image_size": {
-    "amd64": 19541926,
-    "arm": 18888457,
-    "arm64": 18300926
+    "amd64": 19617928,
+    "arm": 18966718,
+    "arm64": 18375816
   }
 }

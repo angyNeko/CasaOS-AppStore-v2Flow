@@ -1,3 +1,4 @@
+name: pihole
 networks:
   default:
     name: pihole_default
@@ -18,7 +19,7 @@ services:
       FTLCONF_dns_listeningMode: all
       FTLCONF_webserver_api_password: casaos
       TZ: Asia/Taipei
-    image: pihole/pihole:latest@sha256:3ff7400f95b4abb5e3ce505d5f8d968992adda1a132f6d755f9cdbabedaae44b
+    image: pihole/pihole:latest
     network_mode: bridge
     ports:
       - protocol: tcp
@@ -40,8 +41,8 @@ services:
         target: /etc/pihole
         type: bind
 x-casaos:
-  icon: https://angyneko.github.io/CasaOS-AppStore-v2Flow/apps/org.icewhale.pihole/assets/icon.svg
-  id: org.icewhale.pihole
+  icon: https://angyneko.github.io/CasaOS-AppStore-v2Flow/apps/com.angyneko.pihole/assets/icon.svg
+  id: com.angyneko.pihole
   index: /admin
   main: pihole
   port_map: "8800"

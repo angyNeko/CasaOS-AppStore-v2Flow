@@ -1,0 +1,29 @@
+{
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "author": "angyNeko",
+  "category": "Developer",
+  "description": "Collection of handy online tools for developers and IT professionals, with great UX. Includes token generators, hashers, encoders/decoders, converters, networking calculators, regex testers, Docker/cron helpers, and more — all running locally in your browser. Uses the actively maintained sharevb/it-tools fork.",
+  "developer": "sharevb (fork of CorentinTh)",
+  "hostname": "",
+  "repo": "https://github.com/sharevb/it-tools",
+  "screenshot_link": [
+    "/apps/com.angyneko.it-tools/assets/screenshot-1.webp"
+  ],
+  "tagline": "Collection of handy online tools for developers",
+  "website": "https://sharevb-it-tools.vercel.app/",
+  "title": "IT-Tools",
+  "base_url": "https://angyneko.github.io/CasaOS-AppStore-v2Flow",
+  "id": "com.angyneko.it-tools",
+  "version": "latest",
+  "categories": [
+    "developer"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 180667523,
+    "arm64": 181086845
+  }
+}
