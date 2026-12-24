@@ -120,6 +120,18 @@ services:
         - container: /var/lib/postgresql/data
           description:
             en_US: PostgreSQL database storage
+  jnovelclub:
+    container_name: jnovelclub-provider
+    image: ghcr.io/bookorbit/jnovelclub-provider:0.1.0
+    restart: unless-stopped
+    init: true
+    networks:
+      - bookorbit-net
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
 x-casaos:
   architectures:
     - amd64
@@ -129,7 +141,8 @@ x-casaos:
   description:
     en_US: Self-hosted digital library for your eBooks. Organize, browse and
       read your collection in the browser, with metadata management, reading
-      progress and optional read-aloud features.
+      progress and optional read-aloud features. Includes the J-Novel Club
+      metadata provider.
   developer: bookorbit
   hostname: ""
   icon: /Apps/BookOrbit/icon.png
@@ -142,6 +155,11 @@ x-casaos:
   scheme: http
   tagline:
     en_US: Self-hosted eBook library and reader
+  tips:
+    before_install:
+      en_US: |
+        - Includes the bundled J-Novel Club metadata provider on the internal `bookorbit-net` network.
+        - To enable it in BookOrbit, go to **Settings > Metadata > Providers > External providers > Add provider**, enter `http://jnovelclub:8080`, and enable **Allow private address**.
   title:
     custom: BookOrbit
     en_US: BookOrbit
