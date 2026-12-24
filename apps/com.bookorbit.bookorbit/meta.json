@@ -5,13 +5,16 @@
   ],
   "author": "bookorbit",
   "category": "Media",
-  "description": "Self-hosted digital library for your eBooks. Organize, browse and read your collection in the browser, with metadata management, reading progress and optional read-aloud features.",
+  "description": "Self-hosted digital library for your eBooks. Organize, browse and read your collection in the browser, with metadata management, reading progress and optional read-aloud features. Includes the J-Novel Club metadata provider.",
   "developer": "bookorbit",
   "hostname": "",
   "screenshot_link": [
     "/apps/com.bookorbit.bookorbit/assets/screenshot-1.webp"
   ],
   "tagline": "Self-hosted eBook library and reader",
+  "tips": {
+    "before_install": "- Includes the bundled J-Novel Club metadata provider on the internal `bookorbit-net` network.\n- To enable it in BookOrbit, go to **Settings > Metadata > Providers > External providers > Add provider**, enter `http://jnovelclub:8080`, and enable **Allow private address**.\n"
+  },
   "title": "BookOrbit",
   "base_url": "https://angyneko.github.io/CasaOS-AppStore-v2Flow",
   "id": "com.bookorbit.bookorbit",
@@ -21,7 +24,7 @@
   ],
   "min_memory": 0,
   "min_image_size": {
-    "amd64": 461986055,
-    "arm64": 462173345
+    "amd64": 463613712,
+    "arm64": 463715702
   }
 }

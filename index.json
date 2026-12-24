@@ -1,7 +1,7 @@
 {
   "version": 2,
-  "updated_at": "2026-12-24T02:39:49Z",
-  "app_count": 12,
+  "updated_at": "2026-12-24T02:46:01Z",
+  "app_count": 11,
   "base_url": "https://angyneko.github.io/CasaOS-AppStore-v2Flow",
   "apps": [
     {
@@ -86,28 +86,7 @@
       "thumbnail": "",
       "compose_url": "/apps/com.bookorbit.bookorbit/docker-compose.yml",
       "meta_url": "/apps/com.bookorbit.bookorbit/meta.json",
-      "content_hash": "3594891d"
-    },
-    {
-      "id": "com.bookorbit.jnovelclub",
-      "title": "J-Novel Club",
-      "tagline": "J-Novel Club metadata provider for BookOrbit",
-      "category": "Media",
-      "categories": [
-        "media"
-      ],
-      "author": "bookorbit",
-      "developer": "bookorbit",
-      "architectures": [
-        "amd64",
-        "arm64"
-      ],
-      "icon": "/apps/com.bookorbit.jnovelclub/assets/icon.png",
-      "thumbnail": "",
-      "compose_url": "/apps/com.bookorbit.jnovelclub/docker-compose.yml",
-      "meta_url": "/apps/com.bookorbit.jnovelclub/meta.json",
-      "content_hash": "1414dbbb",
-      "version": "0.1.0"
+      "content_hash": "a98f09cb"
     },
     {
       "id": "com.holyarrs.holyarrs",
