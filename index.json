@@ -1,7 +1,7 @@
 {
   "version": 2,
-  "updated_at": "2026-12-31T10:46:55Z",
-  "app_count": 14,
+  "updated_at": "2026-12-31T12:02:58Z",
+  "app_count": 15,
   "base_url": "https://angyneko.github.io/CasaOS-AppStore-v2Flow",
   "apps": [
     {
@@ -87,6 +87,27 @@
       "compose_url": "/apps/com.bookorbit.bookorbit/docker-compose.yml",
       "meta_url": "/apps/com.bookorbit.bookorbit/meta.json",
       "content_hash": "46bce8d4"
+    },
+    {
+      "id": "com.github.dani-garcia.vaultwarden",
+      "title": "Vaultwarden",
+      "tagline": "Lightweight self-hosted Bitwarden-compatible password manager",
+      "category": "Network",
+      "categories": [
+        "network"
+      ],
+      "author": "angyNeko",
+      "developer": "dani-garcia",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/com.github.dani-garcia.vaultwarden/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/com.github.dani-garcia.vaultwarden/docker-compose.yml",
+      "meta_url": "/apps/com.github.dani-garcia.vaultwarden/meta.json",
+      "content_hash": "e9fb6911",
+      "version": "1.38.0"
     },
     {
       "id": "com.holyarrs.holyarrs",

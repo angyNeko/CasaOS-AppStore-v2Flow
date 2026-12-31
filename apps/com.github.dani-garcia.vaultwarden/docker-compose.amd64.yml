@@ -1,0 +1,38 @@
+name: vaultwarden
+networks:
+  vaultwarden:
+    name: vaultwarden
+    driver: bridge
+services:
+  vaultwarden:
+    container_name: vaultwarden
+    image: vaultwarden/server:latest@sha256:95bb647cb333f6f7dfa6732532368f837fd857eb64410c63308dc5364dbf82ab
+    restart: unless-stopped
+    networks:
+      - vaultwarden
+    ports:
+      - 8222:80
+    environment:
+      - DOMAIN=https://vault.example.com
+      - SIGNUPS_ALLOWED=true
+      - TZ=Asia/Manila
+    volumes:
+      - source: /DATA/AppData/$AppID/data
+        target: /data
+        type: bind
+    healthcheck:
+      test: ["CMD", "/healthcheck.sh"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+x-casaos:
+  icon: https://angyneko.github.io/CasaOS-AppStore-v2Flow/apps/com.github.dani-garcia.vaultwarden/assets/icon.svg
+  id: com.github.dani-garcia.vaultwarden
+  index: /
+  main: vaultwarden
+  port_map: "8222"
+  scheme: http
+  title:
+    custom: Vaultwarden
+    en_US: Vaultwarden
+  version: "1.38.0"

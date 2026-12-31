@@ -1,0 +1,34 @@
+{
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "author": "angyNeko",
+  "category": "Network",
+  "description": "Vaultwarden is a lightweight, self-hosted Rust implementation of the Bitwarden server API. Compatible with all official Bitwarden browser extensions, desktop and mobile apps, with end-to-end encryption, passkeys, 2FA, organizations and sends.",
+  "developer": "dani-garcia",
+  "hostname": "",
+  "screenshot_link": [
+    "/apps/com.github.dani-garcia.vaultwarden/assets/screenshot-1.webp",
+    "/apps/com.github.dani-garcia.vaultwarden/assets/screenshot-2.webp",
+    "/apps/com.github.dani-garcia.vaultwarden/assets/screenshot-3.webp"
+  ],
+  "repo": "https://github.com/dani-garcia/vaultwarden",
+  "tagline": "Lightweight self-hosted Bitwarden-compatible password manager",
+  "tips": {
+    "before_install": "1. Bitwarden clients require HTTPS (Web Crypto API). Point a Cloudflare Tunnel or reverse proxy (with WebSockets enabled) to http://<server-ip>:8222 and set DOMAIN to that HTTPS URL.\n2. After creating your account(s), edit this app and set SIGNUPS_ALLOWED=false so nobody else can register.\n3. Enable 2FA (TOTP/passkey) on your account, avoid exposing /admin publicly if you ever add ADMIN_TOKEN, and regularly back up /DATA/AppData/$AppID/data.\n"
+  },
+  "website": "https://github.com/dani-garcia/vaultwarden",
+  "title": "Vaultwarden",
+  "base_url": "https://angyneko.github.io/CasaOS-AppStore-v2Flow",
+  "id": "com.github.dani-garcia.vaultwarden",
+  "version": "1.38.0",
+  "categories": [
+    "network"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 102386474,
+    "arm64": 102102160
+  }
+}
