@@ -16,7 +16,7 @@
   "repo": "https://github.com/ZimengXiong/ExcaliDash",
   "tagline": "Self-hosted Excalidraw workspace with server storage and live collaboration",
   "tips": {
-    "before_install": "1. Open http://<server-ip>:6767 after installation to create your admin account. JWT_SECRET and CSRF_SECRET are auto-generated and persisted inside /DATA/AppData/$AppID/data.\n2. Runs on port 6767 so it can coexist alongside your existing Excalidraw instance.\n3. To enable Authentik OIDC SSO, set AUTH_MODE=hybrid (or oidc_enforced) and add OIDC_PROVIDER_NAME, OIDC_ISSUER_URL, OIDC_CLIENT_ID, OIDC_CLIENT_SECRET and OIDC_REDIRECT_URI on the backend container.\n"
+    "before_install": "1. Set FRONTEND_URL on the backend container to include the exact URL(s) you use to access ExcaliDash (comma-separated, e.g. http://192.168.1.10:6767,http://zimaos.local:6767 or your reverse-proxy HTTPS domain), otherwise CSRF checks will return \"Origin not allowed\".\n2. Open http://<server-ip>:6767 after installation to create your admin account. JWT_SECRET and CSRF_SECRET are auto-generated and persisted inside /DATA/AppData/$AppID/data.\n3. Runs on port 6767 so it can coexist alongside your existing Excalidraw instance.\n4. To enable Authentik OIDC SSO, set AUTH_MODE=hybrid (or oidc_enforced) and add OIDC_PROVIDER_NAME, OIDC_ISSUER_URL, OIDC_CLIENT_ID, OIDC_CLIENT_SECRET and OIDC_REDIRECT_URI on the backend container.\n"
   },
   "website": "https://excalidash.xyz",
   "title": "ExcaliDash",

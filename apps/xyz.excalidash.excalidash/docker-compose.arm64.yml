@@ -16,6 +16,7 @@ services:
       - DATABASE_URL=file:/app/prisma/dev.db
       - PORT=8000
       - NODE_ENV=production
+      - FRONTEND_URL=http://zimaos.local:6767,http://localhost:6767
       - AUTH_MODE=local
       - UPLOAD_MAX_MB=100
       - IMPORT_MAX_TOTAL_MB=512
