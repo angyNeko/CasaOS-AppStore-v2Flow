@@ -1,0 +1,137 @@
+name: excalidash
+networks:
+  excalidash:
+    name: excalidash
+    driver: bridge
+services:
+  backend:
+    container_name: excalidash-backend
+    image: zimengxiong/excalidash-backend:latest
+    init: true
+    restart: unless-stopped
+    networks:
+      - excalidash
+    environment:
+      - DATABASE_PROVIDER=sqlite
+      - DATABASE_URL=file:/app/prisma/dev.db
+      - PORT=8000
+      - NODE_ENV=production
+      - AUTH_MODE=local
+      - UPLOAD_MAX_MB=100
+      - IMPORT_MAX_TOTAL_MB=512
+      - FILE_UPLOAD_MAX_MB=100
+      - TRUST_PROXY=false
+    volumes:
+      - source: /DATA/AppData/$AppID/data
+        target: /app/prisma
+        type: bind
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "require('http').get('http://127.0.0.1:8000/health', (r) => process.exit(r.statusCode === 200 ? 0 : 1))",
+        ]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    x-casaos:
+      envs:
+        - container: AUTH_MODE
+          description:
+            en_US: Authentication mode (local, hybrid, or oidc_enforced)
+        - container: TRUST_PROXY
+          description:
+            en_US: Enable only when behind a trusted reverse proxy that sanitizes forwarded headers
+        - container: UPLOAD_MAX_MB
+          description:
+            en_US: Maximum drawing upload size in MB
+        - container: IMPORT_MAX_TOTAL_MB
+          description:
+            en_US: Maximum total import size in MB
+        - container: FILE_UPLOAD_MAX_MB
+          description:
+            en_US: Maximum embedded image/file upload size in MB
+      volumes:
+        - container: /app/prisma
+          description:
+            en_US: SQLite database, auto-generated secrets and persistent drawing storage
+
+  frontend:
+    container_name: excalidash-frontend
+    image: zimengxiong/excalidash-frontend:latest
+    restart: unless-stopped
+    networks:
+      - excalidash
+    depends_on:
+      - backend
+    ports:
+      - 6767:8080
+    environment:
+      - UPLOAD_MAX_MB=100
+      - FILE_UPLOAD_MAX_MB=100
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "wget",
+          "--quiet",
+          "--tries=1",
+          "--spider",
+          "http://127.0.0.1:8080",
+        ]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    x-casaos:
+      envs:
+        - container: UPLOAD_MAX_MB
+          description:
+            en_US: Maximum upload body size in MB (should match backend)
+        - container: FILE_UPLOAD_MAX_MB
+          description:
+            en_US: Maximum file upload size in MB (should match backend)
+      ports:
+        - container: "8080"
+          description:
+            en_US: Web interface and collaboration endpoint (HTTP)
+x-casaos:
+  architectures:
+    - amd64
+    - arm64
+  author: angyNeko
+  category: Productivity
+  description:
+    en_US: >-
+      ExcaliDash is a self-hosted workspace and Excalidraw+ alternative built
+      around the Excalidraw editor. It adds server-side drawing persistence,
+      folders and collections, version history, shareable links, built-in
+      Socket.IO real-time collaboration and optional OIDC single sign-on
+      (including Authentik).
+  developer: ZimengXiong
+  hostname: ""
+  icon: /Apps/ExcaliDash/icon.svg
+  screenshot_link:
+    - /Apps/ExcaliDash/screenshot-1.png
+    - /Apps/ExcaliDash/screenshot-2.png
+    - /Apps/ExcaliDash/screenshot-3.png
+  id: xyz.excalidash.excalidash
+  index: /
+  main: frontend
+  port_map: "6767"
+  repo: https://github.com/ZimengXiong/ExcaliDash
+  scheme: http
+  tagline:
+    en_US: Self-hosted Excalidraw workspace with server storage and live collaboration
+  tips:
+    before_install:
+      en_US: |
+        1. Open http://<server-ip>:6767 after installation to create your admin account. JWT_SECRET and CSRF_SECRET are auto-generated and persisted inside /DATA/AppData/$AppID/data.
+        2. Runs on port 6767 so it can coexist alongside your existing Excalidraw instance.
+        3. To enable Authentik OIDC SSO, set AUTH_MODE=hybrid (or oidc_enforced) and add OIDC_PROVIDER_NAME, OIDC_ISSUER_URL, OIDC_CLIENT_ID, OIDC_CLIENT_SECRET and OIDC_REDIRECT_URI on the backend container.
+  title:
+    custom: ExcaliDash
+    en_US: ExcaliDash
+  version: "0.8.0"
+  website: https://excalidash.xyz
