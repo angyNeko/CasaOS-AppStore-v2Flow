@@ -1,7 +1,7 @@
 {
   "version": 2,
-  "updated_at": "2026-12-31T09:23:59Z",
-  "app_count": 12,
+  "updated_at": "2026-12-31T10:03:54Z",
+  "app_count": 13,
   "base_url": "https://angyneko.github.io/CasaOS-AppStore-v2Flow",
   "apps": [
     {
@@ -253,6 +253,27 @@
       "meta_url": "/apps/org.linuxserver.calibre/meta.json",
       "content_hash": "1e2f1c8b",
       "version": "1.0.0"
+    },
+    {
+      "id": "xyz.excalidash.excalidash",
+      "title": "ExcaliDash",
+      "tagline": "Self-hosted Excalidraw workspace with server storage and live collaboration",
+      "category": "Productivity",
+      "categories": [
+        "productivity"
+      ],
+      "author": "angyNeko",
+      "developer": "ZimengXiong",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/xyz.excalidash.excalidash/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/xyz.excalidash.excalidash/docker-compose.yml",
+      "meta_url": "/apps/xyz.excalidash.excalidash/meta.json",
+      "content_hash": "fce700bd",
+      "version": "0.8.0"
     }
   ]
 }

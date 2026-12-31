@@ -1,0 +1,34 @@
+{
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "author": "angyNeko",
+  "category": "Productivity",
+  "description": "ExcaliDash is a self-hosted workspace and Excalidraw+ alternative built around the Excalidraw editor. It adds server-side drawing persistence, folders and collections, version history, shareable links, built-in Socket.IO real-time collaboration and optional OIDC single sign-on (including Authentik).",
+  "developer": "ZimengXiong",
+  "hostname": "",
+  "screenshot_link": [
+    "/apps/xyz.excalidash.excalidash/assets/screenshot-1.webp",
+    "/apps/xyz.excalidash.excalidash/assets/screenshot-2.webp",
+    "/apps/xyz.excalidash.excalidash/assets/screenshot-3.webp"
+  ],
+  "repo": "https://github.com/ZimengXiong/ExcaliDash",
+  "tagline": "Self-hosted Excalidraw workspace with server storage and live collaboration",
+  "tips": {
+    "before_install": "1. Open http://<server-ip>:6767 after installation to create your admin account. JWT_SECRET and CSRF_SECRET are auto-generated and persisted inside /DATA/AppData/$AppID/data.\n2. Runs on port 6767 so it can coexist alongside your existing Excalidraw instance.\n3. To enable Authentik OIDC SSO, set AUTH_MODE=hybrid (or oidc_enforced) and add OIDC_PROVIDER_NAME, OIDC_ISSUER_URL, OIDC_CLIENT_ID, OIDC_CLIENT_SECRET and OIDC_REDIRECT_URI on the backend container.\n"
+  },
+  "website": "https://excalidash.xyz",
+  "title": "ExcaliDash",
+  "base_url": "https://angyneko.github.io/CasaOS-AppStore-v2Flow",
+  "id": "xyz.excalidash.excalidash",
+  "version": "0.8.0",
+  "categories": [
+    "productivity"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 180735717,
+    "arm64": 181016934
+  }
+}
