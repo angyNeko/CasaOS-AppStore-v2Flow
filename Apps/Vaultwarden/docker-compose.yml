@@ -1,0 +1,84 @@
+name: vaultwarden
+networks:
+  vaultwarden:
+    name: vaultwarden
+    driver: bridge
+services:
+  vaultwarden:
+    container_name: vaultwarden
+    image: vaultwarden/server:latest
+    restart: unless-stopped
+    networks:
+      - vaultwarden
+    ports:
+      - 8222:80
+    environment:
+      - DOMAIN=https://vault.example.com
+      - SIGNUPS_ALLOWED=true
+      - TZ=Asia/Manila
+    volumes:
+      - source: /DATA/AppData/$AppID/data
+        target: /data
+        type: bind
+    healthcheck:
+      test: ["CMD", "/healthcheck.sh"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    x-casaos:
+      envs:
+        - container: DOMAIN
+          description:
+            en_US: Public HTTPS URL for Vaultwarden (e.g. https://vault.yourdomain.com via Cloudflare Tunnel or reverse proxy)
+        - container: SIGNUPS_ALLOWED
+          description:
+            en_US: Allow new account registrations (set to false immediately after creating your account)
+        - container: TZ
+          description:
+            en_US: Timezone
+      ports:
+        - container: "80"
+          description:
+            en_US: Web vault, API and WebSocket port (HTTP behind reverse proxy or Cloudflare Tunnel)
+      volumes:
+        - container: /data
+          description:
+            en_US: SQLite database, RSA keys, attachments and icon cache
+x-casaos:
+  architectures:
+    - amd64
+    - arm64
+  author: angyNeko
+  category: Network
+  description:
+    en_US: >-
+      Vaultwarden is a lightweight, self-hosted Rust implementation of the
+      Bitwarden server API. Compatible with all official Bitwarden browser
+      extensions, desktop and mobile apps, with end-to-end encryption, passkeys,
+      2FA, organizations and sends.
+  developer: dani-garcia
+  hostname: ""
+  icon: /Apps/Vaultwarden/icon.svg
+  screenshot_link:
+    - /Apps/Vaultwarden/screenshot-1.png
+    - /Apps/Vaultwarden/screenshot-2.png
+    - /Apps/Vaultwarden/screenshot-3.png
+  id: com.github.dani-garcia.vaultwarden
+  index: /
+  main: vaultwarden
+  port_map: "8222"
+  repo: https://github.com/dani-garcia/vaultwarden
+  scheme: http
+  tagline:
+    en_US: Lightweight self-hosted Bitwarden-compatible password manager
+  tips:
+    before_install:
+      en_US: |
+        1. Bitwarden clients require HTTPS (Web Crypto API). Point a Cloudflare Tunnel or reverse proxy (with WebSockets enabled) to http://<server-ip>:8222 and set DOMAIN to that HTTPS URL.
+        2. After creating your account(s), edit this app and set SIGNUPS_ALLOWED=false so nobody else can register.
+        3. Enable 2FA (TOTP/passkey) on your account, avoid exposing /admin publicly if you ever add ADMIN_TOKEN, and regularly back up /DATA/AppData/$AppID/data.
+  title:
+    custom: Vaultwarden
+    en_US: Vaultwarden
+  version: "1.38.0"
+  website: https://github.com/dani-garcia/vaultwarden
