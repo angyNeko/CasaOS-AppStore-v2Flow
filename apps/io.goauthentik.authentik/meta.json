@@ -1,0 +1,34 @@
+{
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "author": "angyNeko",
+  "category": "Network",
+  "description": "authentik is an open-source Identity Provider focused on flexibility and versatility. It supports OAuth2/OIDC, SAML, LDAP, RADIUS, SCIM and proxy forward-auth outposts, with customizable authentication flows, MFA, passkeys and user management.",
+  "developer": "authentik Security Inc.",
+  "hostname": "",
+  "screenshot_link": [
+    "/apps/io.goauthentik.authentik/assets/screenshot-1.webp",
+    "/apps/io.goauthentik.authentik/assets/screenshot-2.webp",
+    "/apps/io.goauthentik.authentik/assets/screenshot-3.webp"
+  ],
+  "repo": "https://github.com/goauthentik/authentik",
+  "tagline": "Open-source Identity Provider and SSO",
+  "tips": {
+    "before_install": "1. After installation, open http://<server-ip>:9000/if/flow/initial-setup/ (include the trailing slash) to create the initial akadmin administrator account.\n2. For production use, replace the default AUTHENTIK_SECRET_KEY and PostgreSQL password with your own unique values, keeping them identical across postgresql, server and worker.\n3. The worker container mounts the host Docker socket so authentik can deploy and manage outposts automatically.\n"
+  },
+  "website": "https://goauthentik.io/",
+  "title": "authentik",
+  "base_url": "https://angyneko.github.io/CasaOS-AppStore-v2Flow",
+  "id": "io.goauthentik.authentik",
+  "version": "2026.11.1",
+  "categories": [
+    "network"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 532614079,
+    "arm64": 529933710
+  }
+}

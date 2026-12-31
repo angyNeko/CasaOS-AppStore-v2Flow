@@ -2,7 +2,7 @@ name: stalwart
 services:
   stalwart:
     container_name: stalwart
-    image: stalwartlabs/stalwart:latest@sha256:2df1eb02d6df44a602103f676e1e36f7b7949263abc992f5ae8fa24f22589660
+    image: stalwartlabs/stalwart:latest@sha256:de6a8dfb89c85faeb7ed9b273c83a291102c60261374c66608e37e44e9a1abc0
     network_mode: bridge
     ports:
       - 8085:8080

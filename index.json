@@ -1,7 +1,7 @@
 {
   "version": 2,
-  "updated_at": "2026-12-24T02:46:01Z",
-  "app_count": 11,
+  "updated_at": "2026-12-31T09:23:59Z",
+  "app_count": 12,
   "base_url": "https://angyneko.github.io/CasaOS-AppStore-v2Flow",
   "apps": [
     {
@@ -43,7 +43,7 @@
       "thumbnail": "",
       "compose_url": "/apps/com.angyneko.it-tools/docker-compose.yml",
       "meta_url": "/apps/com.angyneko.it-tools/meta.json",
-      "content_hash": "ac412cbb"
+      "content_hash": "a16fbfea"
     },
     {
       "id": "com.angyneko.pihole",
@@ -86,7 +86,7 @@
       "thumbnail": "",
       "compose_url": "/apps/com.bookorbit.bookorbit/docker-compose.yml",
       "meta_url": "/apps/com.bookorbit.bookorbit/meta.json",
-      "content_hash": "a98f09cb"
+      "content_hash": "b12ec9e1"
     },
     {
       "id": "com.holyarrs.holyarrs",
@@ -107,7 +107,7 @@
       "thumbnail": "",
       "compose_url": "/apps/com.holyarrs.holyarrs/docker-compose.yml",
       "meta_url": "/apps/com.holyarrs.holyarrs/meta.json",
-      "content_hash": "55964bbc",
+      "content_hash": "86328742",
       "version": "1.0.0"
     },
     {
@@ -169,7 +169,28 @@
       "thumbnail": "",
       "compose_url": "/apps/com.stalw.stalwart/docker-compose.yml",
       "meta_url": "/apps/com.stalw.stalwart/meta.json",
-      "content_hash": "ff9e9856"
+      "content_hash": "97624793"
+    },
+    {
+      "id": "io.goauthentik.authentik",
+      "title": "authentik",
+      "tagline": "Open-source Identity Provider and SSO",
+      "category": "Network",
+      "categories": [
+        "network"
+      ],
+      "author": "angyNeko",
+      "developer": "authentik Security Inc.",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/io.goauthentik.authentik/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/io.goauthentik.authentik/docker-compose.yml",
+      "meta_url": "/apps/io.goauthentik.authentik/meta.json",
+      "content_hash": "d6ef148f",
+      "version": "2026.11.1"
     },
     {
       "id": "org.forgejo.forgejo",
@@ -230,7 +251,7 @@
       "thumbnail": "",
       "compose_url": "/apps/org.linuxserver.calibre/docker-compose.yml",
       "meta_url": "/apps/org.linuxserver.calibre/meta.json",
-      "content_hash": "a7c1e004",
+      "content_hash": "1e2f1c8b",
       "version": "1.0.0"
     }
   ]

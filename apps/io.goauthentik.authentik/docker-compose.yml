@@ -1,0 +1,97 @@
+name: authentik
+networks:
+  authentik:
+    name: authentik
+    driver: bridge
+services:
+  postgresql:
+    container_name: authentik-postgresql
+    image: docker.io/library/postgres:16-alpine
+    restart: unless-stopped
+    networks:
+      - authentik
+    environment:
+      - POSTGRES_DB=authentik
+      - POSTGRES_USER=authentik
+      - POSTGRES_PASSWORD=b90058cf4c93da95077e7d345269bda50741ae4e0351bc03
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -d authentik -U authentik"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+    volumes:
+      - source: /DATA/AppData/$AppID/pgdata
+        target: /var/lib/postgresql/data
+        type: bind
+  server:
+    container_name: authentik-server
+    image: ghcr.io/goauthentik/server:2026.11.1
+    command: server
+    restart: unless-stopped
+    shm_size: 512mb
+    networks:
+      - authentik
+    depends_on:
+      postgresql:
+        condition: service_healthy
+    environment:
+      - AUTHENTIK_POSTGRESQL__HOST=postgresql
+      - AUTHENTIK_POSTGRESQL__NAME=authentik
+      - AUTHENTIK_POSTGRESQL__USER=authentik
+      - AUTHENTIK_POSTGRESQL__PASSWORD=b90058cf4c93da95077e7d345269bda50741ae4e0351bc03
+      - AUTHENTIK_SECRET_KEY=7a163557acc01568431597c52d42f6e28ebf4fe2a8c61a9c3fab178c4a0f9a65cbfe55d169ab7a94
+      - AUTHENTIK_ERROR_REPORTING__ENABLED=false
+    ports:
+      - 9000:9000
+      - 9443:9443
+    volumes:
+      - source: /DATA/AppData/$AppID/data
+        target: /data
+        type: bind
+      - source: /DATA/AppData/$AppID/templates
+        target: /templates
+        type: bind
+  worker:
+    container_name: authentik-worker
+    image: ghcr.io/goauthentik/server:2026.11.1
+    command: worker
+    restart: unless-stopped
+    shm_size: 512mb
+    user: root
+    networks:
+      - authentik
+    depends_on:
+      postgresql:
+        condition: service_healthy
+    environment:
+      - AUTHENTIK_POSTGRESQL__HOST=postgresql
+      - AUTHENTIK_POSTGRESQL__NAME=authentik
+      - AUTHENTIK_POSTGRESQL__USER=authentik
+      - AUTHENTIK_POSTGRESQL__PASSWORD=b90058cf4c93da95077e7d345269bda50741ae4e0351bc03
+      - AUTHENTIK_SECRET_KEY=7a163557acc01568431597c52d42f6e28ebf4fe2a8c61a9c3fab178c4a0f9a65cbfe55d169ab7a94
+      - AUTHENTIK_ERROR_REPORTING__ENABLED=false
+    volumes:
+      - source: /var/run/docker.sock
+        target: /var/run/docker.sock
+        type: bind
+      - source: /DATA/AppData/$AppID/data
+        target: /data
+        type: bind
+      - source: /DATA/AppData/$AppID/certs
+        target: /certs
+        type: bind
+      - source: /DATA/AppData/$AppID/templates
+        target: /templates
+        type: bind
+x-casaos:
+  icon: https://angyneko.github.io/CasaOS-AppStore-v2Flow/apps/io.goauthentik.authentik/assets/icon.svg
+  id: io.goauthentik.authentik
+  index: /
+  main: server
+  port_map: "9000"
+  scheme: http
+  title:
+    custom: authentik
+    en_US: authentik
+  version: "2026.11.1"

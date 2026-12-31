@@ -6,7 +6,7 @@ networks:
 services:
   app:
     container_name: bookorbit-app
-    image: ghcr.io/bookorbit/bookorbit:latest@sha256:9196cf1b2b10e8b0ccc3d404e32b8ef3dbe8acb051736d2b02aa35aa87e584d0
+    image: ghcr.io/bookorbit/bookorbit:latest@sha256:aac38bce953e6e37092c2c781b083d4bedb5eefc02c35ac23ba31ac9b3a9866e
     restart: unless-stopped
     init: true
     networks:

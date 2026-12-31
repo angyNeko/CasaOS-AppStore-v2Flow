@@ -2,7 +2,7 @@ name: it-tools
 services:
   it-tools:
     container_name: it-tools
-    image: ghcr.io/sharevb/it-tools:latest@sha256:d0b899e91d3510ac1ed234eeba9d7a74eba2d34d108684b471518d52dc9a7ab3
+    image: ghcr.io/sharevb/it-tools:latest@sha256:d677f32b05e055185d5ef8626b50e0e9ad144cd33d8e688b8faf1a79c62862df
     network_mode: bridge
     ports:
       - 8082:8080
