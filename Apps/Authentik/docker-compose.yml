@@ -1,0 +1,190 @@
+name: authentik
+networks:
+  authentik:
+    name: authentik
+    driver: bridge
+services:
+  postgresql:
+    container_name: authentik-postgresql
+    image: docker.io/library/postgres:16-alpine
+    restart: unless-stopped
+    networks:
+      - authentik
+    environment:
+      - POSTGRES_DB=authentik
+      - POSTGRES_USER=authentik
+      - POSTGRES_PASSWORD=b90058cf4c93da95077e7d345269bda50741ae4e0351bc03
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -d authentik -U authentik"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+    volumes:
+      - source: /DATA/AppData/$AppID/pgdata
+        target: /var/lib/postgresql/data
+        type: bind
+    x-casaos:
+      envs:
+        - container: POSTGRES_DB
+          description:
+            en_US: PostgreSQL database name
+        - container: POSTGRES_USER
+          description:
+            en_US: PostgreSQL username
+        - container: POSTGRES_PASSWORD
+          description:
+            en_US: PostgreSQL password (must match AUTHENTIK_POSTGRESQL__PASSWORD on server and worker)
+      volumes:
+        - container: /var/lib/postgresql/data
+          description:
+            en_US: PostgreSQL database storage
+
+  server:
+    container_name: authentik-server
+    image: ghcr.io/goauthentik/server:2026.11.1
+    command: server
+    restart: unless-stopped
+    shm_size: 512mb
+    networks:
+      - authentik
+    depends_on:
+      postgresql:
+        condition: service_healthy
+    environment:
+      - AUTHENTIK_POSTGRESQL__HOST=postgresql
+      - AUTHENTIK_POSTGRESQL__NAME=authentik
+      - AUTHENTIK_POSTGRESQL__USER=authentik
+      - AUTHENTIK_POSTGRESQL__PASSWORD=b90058cf4c93da95077e7d345269bda50741ae4e0351bc03
+      - AUTHENTIK_SECRET_KEY=7a163557acc01568431597c52d42f6e28ebf4fe2a8c61a9c3fab178c4a0f9a65cbfe55d169ab7a94
+      - AUTHENTIK_ERROR_REPORTING__ENABLED=false
+    ports:
+      - 9000:9000
+      - 9443:9443
+    volumes:
+      - source: /DATA/AppData/$AppID/data
+        target: /data
+        type: bind
+      - source: /DATA/AppData/$AppID/templates
+        target: /templates
+        type: bind
+    x-casaos:
+      envs:
+        - container: AUTHENTIK_SECRET_KEY
+          description:
+            en_US: Secret key used for cookie signing and encryption (must match worker)
+        - container: AUTHENTIK_POSTGRESQL__PASSWORD
+          description:
+            en_US: PostgreSQL password (must match postgresql and worker)
+        - container: AUTHENTIK_ERROR_REPORTING__ENABLED
+          description:
+            en_US: Send anonymous error reports to authentik
+      ports:
+        - container: "9000"
+          description:
+            en_US: Web interface and authentication endpoints (HTTP)
+        - container: "9443"
+          description:
+            en_US: Web interface and authentication endpoints (HTTPS)
+      volumes:
+        - container: /data
+          description:
+            en_US: Uploaded media and application data
+        - container: /templates
+          description:
+            en_US: Custom email and flow templates
+
+  worker:
+    container_name: authentik-worker
+    image: ghcr.io/goauthentik/server:2026.11.1
+    command: worker
+    restart: unless-stopped
+    shm_size: 512mb
+    user: root
+    networks:
+      - authentik
+    depends_on:
+      postgresql:
+        condition: service_healthy
+    environment:
+      - AUTHENTIK_POSTGRESQL__HOST=postgresql
+      - AUTHENTIK_POSTGRESQL__NAME=authentik
+      - AUTHENTIK_POSTGRESQL__USER=authentik
+      - AUTHENTIK_POSTGRESQL__PASSWORD=b90058cf4c93da95077e7d345269bda50741ae4e0351bc03
+      - AUTHENTIK_SECRET_KEY=7a163557acc01568431597c52d42f6e28ebf4fe2a8c61a9c3fab178c4a0f9a65cbfe55d169ab7a94
+      - AUTHENTIK_ERROR_REPORTING__ENABLED=false
+    volumes:
+      - source: /var/run/docker.sock
+        target: /var/run/docker.sock
+        type: bind
+      - source: /DATA/AppData/$AppID/data
+        target: /data
+        type: bind
+      - source: /DATA/AppData/$AppID/certs
+        target: /certs
+        type: bind
+      - source: /DATA/AppData/$AppID/templates
+        target: /templates
+        type: bind
+    x-casaos:
+      envs:
+        - container: AUTHENTIK_SECRET_KEY
+          description:
+            en_US: Secret key used for cookie signing and encryption (must match server)
+        - container: AUTHENTIK_POSTGRESQL__PASSWORD
+          description:
+            en_US: PostgreSQL password (must match postgresql and server)
+        - container: AUTHENTIK_ERROR_REPORTING__ENABLED
+          description:
+            en_US: Send anonymous error reports to authentik
+      volumes:
+        - container: /var/run/docker.sock
+          description:
+            en_US: Docker socket for managing embedded and proxy outposts
+        - container: /data
+          description:
+            en_US: Uploaded media and application data
+        - container: /certs
+          description:
+            en_US: TLS certificates for outposts and integrations
+        - container: /templates
+          description:
+            en_US: Custom email and flow templates
+x-casaos:
+  architectures:
+    - amd64
+    - arm64
+  author: angyNeko
+  category: Network
+  description:
+    en_US: >-
+      authentik is an open-source Identity Provider focused on flexibility and
+      versatility. It supports OAuth2/OIDC, SAML, LDAP, RADIUS, SCIM and proxy
+      forward-auth outposts, with customizable authentication flows, MFA,
+      passkeys and user management.
+  developer: authentik Security Inc.
+  hostname: ""
+  icon: /Apps/Authentik/icon.svg
+  screenshot_link:
+    - /Apps/Authentik/screenshot-1.jpg
+    - /Apps/Authentik/screenshot-2.jpg
+    - /Apps/Authentik/screenshot-3.jpg
+  id: io.goauthentik.authentik
+  index: /
+  main: server
+  port_map: "9000"
+  repo: https://github.com/goauthentik/authentik
+  scheme: http
+  tagline:
+    en_US: Open-source Identity Provider and SSO
+  tips:
+    before_install:
+      en_US: |
+        1. After installation, open http://<server-ip>:9000/if/flow/initial-setup/ (include the trailing slash) to create the initial akadmin administrator account.
+        2. For production use, replace the default AUTHENTIK_SECRET_KEY and PostgreSQL password with your own unique values, keeping them identical across postgresql, server and worker.
+        3. The worker container mounts the host Docker socket so authentik can deploy and manage outposts automatically.
+  title:
+    custom: authentik
+    en_US: authentik
+  version: "2026.11.1"
+  website: https://goauthentik.io/
