@@ -59,8 +59,8 @@ services:
       - AUTHENTIK_SECRET_KEY=7a163557acc01568431597c52d42f6e28ebf4fe2a8c61a9c3fab178c4a0f9a65cbfe55d169ab7a94
       - AUTHENTIK_ERROR_REPORTING__ENABLED=false
     ports:
-      - 9000:9000
-      - 9443:9443
+      - 9080:9000
+      - 9444:9443
     volumes:
       - source: /DATA/AppData/$AppID/data
         target: /data
@@ -172,7 +172,7 @@ x-casaos:
   id: io.goauthentik.authentik
   index: /
   main: server
-  port_map: "9000"
+  port_map: "9080"
   repo: https://github.com/goauthentik/authentik
   scheme: http
   tagline:
@@ -180,7 +180,7 @@ x-casaos:
   tips:
     before_install:
       en_US: |
-        1. After installation, open http://<server-ip>:9000/ (root URL, which redirects through /setup) to create the initial akadmin administrator account. If your browser blocks the session cookie on HTTP, use an Incognito window, the HTTPS port (9443), or run `docker exec -it authentik-server ak changepassword akadmin`.
+        1. After installation, open http://<server-ip>:9080/ (root URL, which redirects through /setup) to create the initial akadmin administrator account. If your browser blocks the session cookie on HTTP, use an Incognito window, the HTTPS port (9444), or run `docker exec -it authentik-server ak changepassword akadmin`.
         2. For production use, replace the default AUTHENTIK_SECRET_KEY and PostgreSQL password with your own unique values, keeping them identical across postgresql, server and worker.
         3. The worker container mounts the host Docker socket so authentik can deploy and manage outposts automatically.
   title:
