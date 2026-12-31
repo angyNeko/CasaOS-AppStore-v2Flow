@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updated_at": "2026-12-31T10:28:34Z",
+  "updated_at": "2026-12-31T10:33:21Z",
   "app_count": 14,
   "base_url": "https://angyneko.github.io/CasaOS-AppStore-v2Flow",
   "apps": [
@@ -210,7 +210,7 @@
       "thumbnail": "",
       "compose_url": "/apps/io.goauthentik.authentik/docker-compose.yml",
       "meta_url": "/apps/io.goauthentik.authentik/meta.json",
-      "content_hash": "87659028",
+      "content_hash": "149d388a",
       "version": "2026.11.1"
     },
     {

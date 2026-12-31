@@ -43,8 +43,8 @@ services:
       - AUTHENTIK_SECRET_KEY=7a163557acc01568431597c52d42f6e28ebf4fe2a8c61a9c3fab178c4a0f9a65cbfe55d169ab7a94
       - AUTHENTIK_ERROR_REPORTING__ENABLED=false
     ports:
-      - 9000:9000
-      - 9443:9443
+      - 9080:9000
+      - 9444:9443
     volumes:
       - source: /DATA/AppData/$AppID/data
         target: /data
@@ -89,7 +89,7 @@ x-casaos:
   id: io.goauthentik.authentik
   index: /
   main: server
-  port_map: "9000"
+  port_map: "9080"
   scheme: http
   title:
     custom: authentik
