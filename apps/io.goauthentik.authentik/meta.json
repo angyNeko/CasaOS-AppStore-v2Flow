@@ -16,7 +16,7 @@
   "repo": "https://github.com/goauthentik/authentik",
   "tagline": "Open-source Identity Provider and SSO",
   "tips": {
-    "before_install": "1. After installation, open http://<server-ip>:9000/if/flow/initial-setup/ (include the trailing slash) to create the initial akadmin administrator account.\n2. For production use, replace the default AUTHENTIK_SECRET_KEY and PostgreSQL password with your own unique values, keeping them identical across postgresql, server and worker.\n3. The worker container mounts the host Docker socket so authentik can deploy and manage outposts automatically.\n"
+    "before_install": "1. After installation, open http://<server-ip>:9000/ (root URL, which redirects through /setup) to create the initial akadmin administrator account. If your browser blocks the session cookie on HTTP, use an Incognito window, the HTTPS port (9443), or run `docker exec -it authentik-server ak changepassword akadmin`.\n2. For production use, replace the default AUTHENTIK_SECRET_KEY and PostgreSQL password with your own unique values, keeping them identical across postgresql, server and worker.\n3. The worker container mounts the host Docker socket so authentik can deploy and manage outposts automatically.\n"
   },
   "website": "https://goauthentik.io/",
   "title": "authentik",

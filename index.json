@@ -1,7 +1,7 @@
 {
   "version": 2,
-  "updated_at": "2026-12-31T10:09:41Z",
-  "app_count": 13,
+  "updated_at": "2026-12-31T10:28:34Z",
+  "app_count": 14,
   "base_url": "https://angyneko.github.io/CasaOS-AppStore-v2Flow",
   "apps": [
     {
@@ -172,6 +172,27 @@
       "content_hash": "97624793"
     },
     {
+      "id": "com.stirlingpdf.stirling-pdf",
+      "title": "Stirling-PDF",
+      "tagline": "Self-hosted all-in-one PDF manipulation toolkit",
+      "category": "Productivity",
+      "categories": [
+        "productivity"
+      ],
+      "author": "angyNeko",
+      "developer": "Stirling-Tools",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/com.stirlingpdf.stirling-pdf/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/com.stirlingpdf.stirling-pdf/docker-compose.yml",
+      "meta_url": "/apps/com.stirlingpdf.stirling-pdf/meta.json",
+      "content_hash": "6c5e7014",
+      "version": "3.6.3"
+    },
+    {
       "id": "io.goauthentik.authentik",
       "title": "authentik",
       "tagline": "Open-source Identity Provider and SSO",
@@ -189,7 +210,7 @@
       "thumbnail": "",
       "compose_url": "/apps/io.goauthentik.authentik/docker-compose.yml",
       "meta_url": "/apps/io.goauthentik.authentik/meta.json",
-      "content_hash": "d6ef148f",
+      "content_hash": "87659028",
       "version": "2026.11.1"
     },
     {

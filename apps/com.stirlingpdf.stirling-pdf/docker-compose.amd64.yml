@@ -1,0 +1,59 @@
+name: stirling-pdf
+networks:
+  stirling-pdf:
+    name: stirling-pdf
+    driver: bridge
+services:
+  stirling-pdf:
+    container_name: stirling-pdf
+    image: docker.stirlingpdf.com/stirlingtools/stirling-pdf:latest
+    restart: unless-stopped
+    networks:
+      - stirling-pdf
+    ports:
+      - 18080:8080
+    environment:
+      - DOCKER_ENABLE_SECURITY=true
+      - SECURITY_ENABLELOGIN=true
+      - SECURITY_INITIALLOGIN_USERNAME=admin
+      - SECURITY_INITIALLOGIN_PASSWORD=stirling
+      - SYSTEM_DEFAULTLOCALE=en-US
+      - LANGS=en_US
+      - SYSTEM_MAXFILESIZE=100
+      - METRICS_ENABLED=false
+    volumes:
+      - source: /DATA/AppData/$AppID/tessdata
+        target: /usr/share/tessdata
+        type: bind
+      - source: /DATA/AppData/$AppID/configs
+        target: /configs
+        type: bind
+      - source: /DATA/AppData/$AppID/customFiles
+        target: /customFiles
+        type: bind
+      - source: /DATA/AppData/$AppID/logs
+        target: /logs
+        type: bind
+      - source: /DATA/AppData/$AppID/pipeline
+        target: /pipeline
+        type: bind
+      - source: /DATA/AppData/$AppID/storage
+        target: /storage
+        type: bind
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:8080/api/v1/info/status | grep -q 'UP'"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
+x-casaos:
+  icon: https://angyneko.github.io/CasaOS-AppStore-v2Flow/apps/com.stirlingpdf.stirling-pdf/assets/icon.svg
+  id: com.stirlingpdf.stirling-pdf
+  index: /
+  main: stirling-pdf
+  port_map: "18080"
+  scheme: http
+  title:
+    custom: Stirling-PDF
+    en_US: Stirling-PDF
+  version: "3.6.3"

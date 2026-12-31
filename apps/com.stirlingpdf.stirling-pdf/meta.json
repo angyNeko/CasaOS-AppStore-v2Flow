@@ -1,0 +1,33 @@
+{
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "author": "angyNeko",
+  "category": "Productivity",
+  "description": "Stirling-PDF is a locally hosted web application for all your PDF needs: merge, split, rotate, compress, convert, OCR, sign, redact, watermark and automate pipelines. Pre-configured with login/security enabled so you can connect the Stirling-PDF desktop app or integrate OIDC SSO (such as authentik).",
+  "developer": "Stirling-Tools",
+  "hostname": "",
+  "screenshot_link": [
+    "/apps/com.stirlingpdf.stirling-pdf/assets/screenshot-1.webp",
+    "/apps/com.stirlingpdf.stirling-pdf/assets/screenshot-2.webp"
+  ],
+  "repo": "https://github.com/Stirling-Tools/Stirling-PDF",
+  "tagline": "Self-hosted all-in-one PDF manipulation toolkit",
+  "tips": {
+    "before_install": "1. Login is pre-enabled (default admin / stirling) so you can immediately connect the Stirling-PDF desktop app using http://<server-ip>:18080 (no trailing slash). Change the password on first login.\n2. To connect authentik OIDC SSO, add SECURITY_OAUTH2_ENABLED=true, SECURITY_OAUTH2_PROVIDER=authentik, SECURITY_OAUTH2_ISSUER, SECURITY_OAUTH2_CLIENTID and SECURITY_OAUTH2_CLIENTSECRET (callback URL: /login/oauth2/code/oidc).\n"
+  },
+  "website": "https://stirlingpdf.com/",
+  "title": "Stirling-PDF",
+  "base_url": "https://angyneko.github.io/CasaOS-AppStore-v2Flow",
+  "id": "com.stirlingpdf.stirling-pdf",
+  "version": "3.6.3",
+  "categories": [
+    "productivity"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 0,
+    "arm64": 0
+  }
+}
