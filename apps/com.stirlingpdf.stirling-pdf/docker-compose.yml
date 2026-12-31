@@ -6,7 +6,7 @@ networks:
 services:
   stirling-pdf:
     container_name: stirling-pdf
-    image: docker.stirlingpdf.com/stirlingtools/stirling-pdf:latest
+    image: stirlingtools/stirling-pdf:latest
     restart: unless-stopped
     networks:
       - stirling-pdf

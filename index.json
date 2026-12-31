@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updated_at": "2026-12-31T10:33:21Z",
+  "updated_at": "2026-12-31T10:41:20Z",
   "app_count": 14,
   "base_url": "https://angyneko.github.io/CasaOS-AppStore-v2Flow",
   "apps": [
@@ -189,7 +189,7 @@
       "thumbnail": "",
       "compose_url": "/apps/com.stirlingpdf.stirling-pdf/docker-compose.yml",
       "meta_url": "/apps/com.stirlingpdf.stirling-pdf/meta.json",
-      "content_hash": "6c5e7014",
+      "content_hash": "c40e7791",
       "version": "3.6.3"
     },
     {
