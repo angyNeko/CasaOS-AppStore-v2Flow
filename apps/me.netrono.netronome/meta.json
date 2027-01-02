@@ -1,0 +1,34 @@
+{
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "author": "angyNeko",
+  "category": "Network",
+  "description": "Netronome is a self-hosted network speed testing and monitoring tool. Run scheduled Speedtest.net, iperf3 and LibreSpeed tests, trace routes, monitor packet loss and DNS resolvers, collect bandwidth and system stats from remote agents, and get threshold alerts.",
+  "developer": "autobrr",
+  "hostname": "",
+  "screenshot_link": [
+    "/apps/me.netrono.netronome/assets/screenshot-1.webp",
+    "/apps/me.netrono.netronome/assets/screenshot-2.webp",
+    "/apps/me.netrono.netronome/assets/screenshot-3.webp"
+  ],
+  "repo": "https://github.com/autobrr/netronome",
+  "tagline": "Self-hosted network speedtest, packet loss and agent monitor",
+  "tips": {
+    "before_install": "1. Open http://<server-ip>:7575 after installation to create your admin user.\n2. Netronome also supports OIDC SSO (including authentik) via NETRONOME__OIDC_ISSUER, NETRONOME__OIDC_CLIENT_ID, NETRONOME__OIDC_CLIENT_SECRET and NETRONOME__OIDC_REDIRECT_URL.\n"
+  },
+  "website": "https://netrono.me/",
+  "title": "Netronome",
+  "base_url": "https://angyneko.github.io/CasaOS-AppStore-v2Flow",
+  "id": "me.netrono.netronome",
+  "version": "0.17.1",
+  "categories": [
+    "network"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 47750695,
+    "arm64": 45522263
+  }
+}

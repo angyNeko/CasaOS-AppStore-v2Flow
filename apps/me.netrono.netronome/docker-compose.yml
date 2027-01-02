@@ -1,0 +1,33 @@
+name: netronome
+networks:
+  netronome:
+    name: netronome
+    driver: bridge
+services:
+  netronome:
+    container_name: netronome
+    image: ghcr.io/autobrr/netronome:latest
+    restart: unless-stopped
+    networks:
+      - netronome
+    ports:
+      - 7575:7575
+    environment:
+      - NETRONOME__HOST=0.0.0.0
+      - NETRONOME__PORT=7575
+      - TZ=Asia/Manila
+    volumes:
+      - source: /DATA/AppData/$AppID/data
+        target: /data
+        type: bind
+x-casaos:
+  icon: https://angyneko.github.io/CasaOS-AppStore-v2Flow/apps/me.netrono.netronome/assets/icon.png
+  id: me.netrono.netronome
+  index: /
+  main: netronome
+  port_map: "7575"
+  scheme: http
+  title:
+    custom: Netronome
+    en_US: Netronome
+  version: "0.17.1"
