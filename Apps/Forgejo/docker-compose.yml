@@ -15,6 +15,8 @@ services:
       - FORGEJO__database__PASSWD=forgejo
       - FORGEJO__server__SSH_PORT=2222
       - FORGEJO__actions__ENABLED=true
+      - FORGEJO__oauth2_client__ENABLE_AUTO_REGISTRATION=true
+      - FORGEJO__oauth2_client__ACCOUNT_LINKING=auto
     image: codeberg.org/forgejo/forgejo:17
     ports:
       - 3080:3000
@@ -42,6 +44,12 @@ services:
         - container: FORGEJO__server__SSH_PORT
           description:
             en_US: SSH port shown in clone URLs (must match the host SSH port)
+        - container: FORGEJO__oauth2_client__ENABLE_AUTO_REGISTRATION
+          description:
+            en_US: Automatically create accounts for new OIDC/OAuth2 users (e.g. Authentik)
+        - container: FORGEJO__oauth2_client__ACCOUNT_LINKING
+          description:
+            en_US: Automatically link OIDC/OAuth2 logins to existing accounts (auto, login, or disabled)
       ports:
         - container: "3000"
           description:
