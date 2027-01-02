@@ -27,7 +27,7 @@ services:
         else
           tailscale --socket=/var/run/tailscale/tailscaled.sock up $$TS_EXTRA_ARGS || true
         fi
-        exec tailscale --socket=/var/run/tailscale/tailscaled.sock web --listen 0.0.0.0:5252
+        exec tailscale --socket=/var/run/tailscale/tailscaled.sock web --listen 0.0.0.0:5253
     volumes:
       - source: /DATA/AppData/$AppID
         target: /var/lib/tailscale
@@ -60,7 +60,7 @@ x-casaos:
     en_US: >-
       Tailscale is a zero-config mesh VPN built on WireGuard that connects your
       devices and home server securely from anywhere without port forwarding.
-      Includes the built-in Tailscale web UI on port 5252 and advertises this
+      Includes the built-in Tailscale web UI on port 5253 and advertises this
       server as an exit node by default.
   developer: Tailscale
   hostname: ""
@@ -70,7 +70,7 @@ x-casaos:
   id: com.tailscale.tailscale
   index: /
   main: tailscale
-  port_map: "5252"
+  port_map: "5253"
   repo: https://github.com/tailscale/tailscale
   scheme: http
   tagline:
@@ -78,9 +78,9 @@ x-casaos:
   tips:
     before_install:
       en_US: |
-        1. Open http://<server-ip>:5252 after installation to sign in to your Tailscale account (or set TS_AUTHKEY before installing).
+        1. Open http://<server-ip>:5253 after installation to sign in to your Tailscale account (or set TS_AUTHKEY before installing).
         2. Approve the Exit Node (and any subnet routes you add to TS_EXTRA_ARGS, e.g. --advertise-routes=192.168.31.0/24) in the Tailscale Admin Console.
-        3. The web UI listens on port 5252 on your LAN; keep port 5252 closed to the public internet.
+        3. The web UI listens on port 5253 on your LAN; keep port 5253 closed to the public internet.
   title:
     custom: Tailscale
     en_US: Tailscale
