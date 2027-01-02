@@ -13,6 +13,7 @@ services:
       - FORGEJO__database__NAME=forgejo
       - FORGEJO__database__USER=forgejo
       - FORGEJO__database__PASSWD=forgejo
+      - FORGEJO__repository__ROOT=/repos
       - FORGEJO__server__SSH_PORT=2222
       - FORGEJO__actions__ENABLED=true
       - FORGEJO__oauth2_client__ENABLE_AUTO_REGISTRATION=true
@@ -25,6 +26,9 @@ services:
     volumes:
       - source: /DATA/AppData/$AppID/data
         target: /data
+        type: bind
+      - source: /DATA/GitRepos
+        target: /repos
         type: bind
       - source: /etc/localtime
         target: /etc/localtime
