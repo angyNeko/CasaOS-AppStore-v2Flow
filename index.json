@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updated_at": "2027-01-02T09:09:06Z",
+  "updated_at": "2027-01-02T16:28:47Z",
   "app_count": 17,
   "base_url": "https://angyneko.github.io/CasaOS-AppStore-v2Flow",
   "apps": [
@@ -43,7 +43,7 @@
       "thumbnail": "",
       "compose_url": "/apps/com.angyneko.it-tools/docker-compose.yml",
       "meta_url": "/apps/com.angyneko.it-tools/meta.json",
-      "content_hash": "bd0a3235"
+      "content_hash": "b93f1322"
     },
     {
       "id": "com.angyneko.pihole",
@@ -65,7 +65,7 @@
       "thumbnail": "/apps/com.angyneko.pihole/assets/thumbnaill.webp",
       "compose_url": "/apps/com.angyneko.pihole/docker-compose.yml",
       "meta_url": "/apps/com.angyneko.pihole/meta.json",
-      "content_hash": "91a18084",
+      "content_hash": "8b55cebb",
       "version": "2026.5.0"
     },
     {
@@ -231,7 +231,7 @@
       "thumbnail": "",
       "compose_url": "/apps/com.tailscale.tailscale/docker-compose.yml",
       "meta_url": "/apps/com.tailscale.tailscale/meta.json",
-      "content_hash": "ba126bfe",
+      "content_hash": "dcc103a0",
       "version": "1.106.7"
     },
     {
