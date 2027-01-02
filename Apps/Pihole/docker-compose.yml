@@ -21,7 +21,7 @@ services:
       TZ: Asia/Taipei
     image: pihole/pihole:latest
     labels:
-      icon: pi-hole.svg #https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Pihole/icon.svg
+      icon: /Apps/Pihole/icon.svg
     network_mode: bridge
     ports:
       - protocol: tcp
@@ -181,7 +181,7 @@ x-casaos:
   developer: angyNeko
   docs: https://docs.pi-hole.net
   hostname: ""
-  icon: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/Pihole/icon.svg
+  icon: /Apps/Pihole/icon.svg
   id: com.angyneko.pihole
   index: /admin
   is_uncontrolled: false
