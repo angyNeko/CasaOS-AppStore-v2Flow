@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updated_at": "2027-01-02T16:28:47Z",
+  "updated_at": "2027-01-02T16:33:01Z",
   "app_count": 17,
   "base_url": "https://angyneko.github.io/CasaOS-AppStore-v2Flow",
   "apps": [
@@ -294,7 +294,7 @@
       "thumbnail": "",
       "compose_url": "/apps/org.forgejo.forgejo/docker-compose.yml",
       "meta_url": "/apps/org.forgejo.forgejo/meta.json",
-      "content_hash": "cc7fd901"
+      "content_hash": "bc713b26"
     },
     {
       "id": "org.gotson.komga",
