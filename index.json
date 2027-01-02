@@ -1,7 +1,7 @@
 {
   "version": 2,
-  "updated_at": "2026-12-31T12:02:58Z",
-  "app_count": 15,
+  "updated_at": "2027-01-02T08:42:41Z",
+  "app_count": 16,
   "base_url": "https://angyneko.github.io/CasaOS-AppStore-v2Flow",
   "apps": [
     {
@@ -43,7 +43,7 @@
       "thumbnail": "",
       "compose_url": "/apps/com.angyneko.it-tools/docker-compose.yml",
       "meta_url": "/apps/com.angyneko.it-tools/meta.json",
-      "content_hash": "a16fbfea"
+      "content_hash": "bd0a3235"
     },
     {
       "id": "com.angyneko.pihole",
@@ -214,6 +214,27 @@
       "version": "3.6.3"
     },
     {
+      "id": "com.tailscale.tailscale",
+      "title": "Tailscale",
+      "tagline": "Zero-config WireGuard mesh VPN with exit node and web UI",
+      "category": "Network",
+      "categories": [
+        "network"
+      ],
+      "author": "angyNeko",
+      "developer": "Tailscale",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/com.tailscale.tailscale/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/com.tailscale.tailscale/docker-compose.yml",
+      "meta_url": "/apps/com.tailscale.tailscale/meta.json",
+      "content_hash": "dd454586",
+      "version": "1.106.7"
+    },
+    {
       "id": "io.goauthentik.authentik",
       "title": "authentik",
       "tagline": "Open-source Identity Provider and SSO",
@@ -293,7 +314,7 @@
       "thumbnail": "",
       "compose_url": "/apps/org.linuxserver.calibre/docker-compose.yml",
       "meta_url": "/apps/org.linuxserver.calibre/meta.json",
-      "content_hash": "1e2f1c8b",
+      "content_hash": "467578a7",
       "version": "1.0.0"
     },
     {

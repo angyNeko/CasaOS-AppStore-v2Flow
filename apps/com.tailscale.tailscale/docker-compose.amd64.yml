@@ -1,0 +1,48 @@
+name: tailscale
+services:
+  tailscale:
+    container_name: tailscale
+    image: tailscale/tailscale:latest@sha256:91b7c58cbce2f1273f1d76046892fcd45b8cdd5efe70a45c8ede53d041e89688
+    restart: unless-stopped
+    network_mode: host
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+    environment:
+      - TS_STATE_DIR=/var/lib/tailscale
+      - TS_EXTRA_ARGS=--advertise-exit-node
+      - TS_AUTHKEY=
+    entrypoint:
+      - /bin/sh
+      - -c
+      - |
+        mkdir -p /var/run/tailscale
+        tailscaled --state=/var/lib/tailscale/tailscaled.state --socket=/var/run/tailscale/tailscaled.sock &
+        for i in $$(seq 1 30); do
+          [ -S /var/run/tailscale/tailscaled.sock ] && break
+          sleep 1
+        done
+        if [ -n "$$TS_AUTHKEY" ]; then
+          tailscale --socket=/var/run/tailscale/tailscaled.sock up --authkey="$$TS_AUTHKEY" $$TS_EXTRA_ARGS || true
+        else
+          tailscale --socket=/var/run/tailscale/tailscaled.sock up $$TS_EXTRA_ARGS || true
+        fi
+        exec tailscale --socket=/var/run/tailscale/tailscaled.sock web --listen 0.0.0.0:5252
+    volumes:
+      - source: /DATA/AppData/$AppID
+        target: /var/lib/tailscale
+        type: bind
+      - source: /dev/net/tun
+        target: /dev/net/tun
+        type: bind
+x-casaos:
+  icon: https://angyneko.github.io/CasaOS-AppStore-v2Flow/apps/com.tailscale.tailscale/assets/icon.svg
+  id: com.tailscale.tailscale
+  index: /
+  main: tailscale
+  port_map: "5252"
+  scheme: http
+  title:
+    custom: Tailscale
+    en_US: Tailscale
+  version: "1.106.7"
