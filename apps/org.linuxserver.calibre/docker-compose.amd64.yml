@@ -8,7 +8,7 @@ services:
       - TZ=Asia/Taipei
       - PASSWORD=
       - CLI_ARGS=
-    image: lscr.io/linuxserver/calibre:latest
+    image: lscr.io/linuxserver/calibre:latest@sha256:f031bcf1ab3bb927f360399cb80165d9ecff5f29b56965006b45963d9069f001
     network_mode: bridge
     ports:
       - 8080:8080
