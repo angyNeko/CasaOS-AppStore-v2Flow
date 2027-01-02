@@ -27,7 +27,7 @@ services:
         else
           tailscale --socket=/var/run/tailscale/tailscaled.sock up $$TS_EXTRA_ARGS || true
         fi
-        exec tailscale --socket=/var/run/tailscale/tailscaled.sock web --listen 0.0.0.0:5252
+        exec tailscale --socket=/var/run/tailscale/tailscaled.sock web --listen 0.0.0.0:5253
     volumes:
       - source: /DATA/AppData/$AppID
         target: /var/lib/tailscale
@@ -40,7 +40,7 @@ x-casaos:
   id: com.tailscale.tailscale
   index: /
   main: tailscale
-  port_map: "5252"
+  port_map: "5253"
   scheme: http
   title:
     custom: Tailscale
