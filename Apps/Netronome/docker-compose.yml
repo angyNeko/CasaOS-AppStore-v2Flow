@@ -1,0 +1,78 @@
+name: netronome
+networks:
+  netronome:
+    name: netronome
+    driver: bridge
+services:
+  netronome:
+    container_name: netronome
+    image: ghcr.io/autobrr/netronome:latest
+    restart: unless-stopped
+    networks:
+      - netronome
+    ports:
+      - 7575:7575
+    environment:
+      - NETRONOME__HOST=0.0.0.0
+      - NETRONOME__PORT=7575
+      - TZ=Asia/Manila
+    volumes:
+      - source: /DATA/AppData/$AppID/data
+        target: /data
+        type: bind
+    x-casaos:
+      envs:
+        - container: NETRONOME__HOST
+          description:
+            en_US: Bind address inside the container
+        - container: NETRONOME__PORT
+          description:
+            en_US: HTTP listen port inside the container
+        - container: TZ
+          description:
+            en_US: Timezone
+      ports:
+        - container: "7575"
+          description:
+            en_US: Web interface and API port (HTTP)
+      volumes:
+        - container: /data
+          description:
+            en_US: Netronome configuration and SQLite database
+x-casaos:
+  architectures:
+    - amd64
+    - arm64
+  author: angyNeko
+  category: Network
+  description:
+    en_US: >-
+      Netronome is a self-hosted network speed testing and monitoring tool. Run
+      scheduled Speedtest.net, iperf3 and LibreSpeed tests, trace routes,
+      monitor packet loss and DNS resolvers, collect bandwidth and system stats
+      from remote agents, and get threshold alerts.
+  developer: autobrr
+  hostname: ""
+  icon: /Apps/Netronome/icon.png
+  screenshot_link:
+    - /Apps/Netronome/screenshot-1.png
+    - /Apps/Netronome/screenshot-2.png
+    - /Apps/Netronome/screenshot-3.png
+  id: me.netrono.netronome
+  index: /
+  main: netronome
+  port_map: "7575"
+  repo: https://github.com/autobrr/netronome
+  scheme: http
+  tagline:
+    en_US: Self-hosted network speedtest, packet loss and agent monitor
+  tips:
+    before_install:
+      en_US: |
+        1. Open http://<server-ip>:7575 after installation to create your admin user.
+        2. Netronome also supports OIDC SSO (including authentik) via NETRONOME__OIDC_ISSUER, NETRONOME__OIDC_CLIENT_ID, NETRONOME__OIDC_CLIENT_SECRET and NETRONOME__OIDC_REDIRECT_URL.
+  title:
+    custom: Netronome
+    en_US: Netronome
+  version: "0.17.1"
+  website: https://netrono.me/
